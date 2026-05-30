@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.topic }} — FinEd Studio{% endblock %}
+{% block content %}
+<article class="max-w-reading mx-auto px-4 md:px-6 py-8 md:py-16">
+  <div class="flex items-center justify-between gap-3 flex-wrap no-print">
+    <a href="{% url 'lessons:list' %}" class="text-meta text-graphite-soft no-underline hover:text-oxide">← All lessons</a>
+    <div class="flex items-center gap-2 actions">
+      <a href="{% url 'lessons:print' lesson.pk %}" class="btn-ghost">Print view</a>
+    </div>
+  </div>
+
+  <header class="mt-6 md:mt-8">
+    <p class="eyebrow">Year {{ lesson.year_level }} · {{ lesson.minutes }} min · {{ lesson.strand.code }} {{ lesson.strand.name }}</p>
+    <h1 class="font-display text-display-lg mt-3">{{ lesson.topic }}</h1>
+    <hr class="rule-accent" />
+    {% if lesson.objectives_covered.all %}
+      <div class="mt-5 flex flex-wrap gap-2">
+        {% for obj in lesson.objectives_covered.all %}
+          <span class="chip-mono" title="{{ obj.description }}">{{ obj.code }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  {% with c=content %}
+  <section class="lesson-section mt-10 md:mt-12">
+    <p class="eyebrow">Learning intentions</p>
+    <ul class="mt-3 space-y-2 text-body-lg">
+      {% for li in c.learning_intentions %}
+        <li class="flex gap-3"><span class="text-oxide shrink-0">·</span><span>{{ li }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="lesson-section mt-8 md:mt-10">
+    <p class="eyebrow">Success criteria</p>
+    <ul class="mt-3 space-y-2 text-body-lg">
+      {% for sc in c.success_criteria %}
+        <li class="flex gap-3"><span class="text-oxide shrink-0">·</span><span>{{ sc }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="lesson-section mt-10 md:mt-12 border-t border-rule pt-8 md:pt-10">
+    <p class="eyebrow">Lesson outline</p>
+    <div class="mt-6 space-y-8">
+      {% for section in c.lesson_outline %}
+        <div class="grid sm:grid-cols-[7rem_1fr] gap-3 sm:gap-6">
+          <div>
+            <p class="font-display text-xl">{{ section.name }}</p>
+            <p class="font-mono text-meta text-schist mt-1">{{ section.minutes }} min</p>
+          </div>
+          <div>
+            <p class="eyebrow">Teacher</p>
+            <ul class="mt-1 space-y-1 text-body">{% for a in section.teacher_actions %}<li class="flex gap-2"><span class="text-schist shrink-0">·</span><span>{{ a }}</span></li>{% endfor %}</ul>
+            <p class="eyebrow mt-4">Students</p>
+            <ul class="mt-1 space-y-1 text-body">{% for t in section.student_tasks %}<li class="flex gap-2"><span class="text-schist shrink-0">·</span><span>{{ t }}</span></li>{% endfor %}</ul>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="lesson-section mt-10 md:mt-12 border-t border-rule pt-8 md:pt-10">
+    <p class="eyebrow">Worksheet</p>
+    <ol class="mt-4 space-y-5">
+      {% for q in c.worksheet_questions %}
+        <li>
+          <p class="text-body-lg"><span class="font-mono text-schist mr-2">{{ forloop.counter }}.</span>{{ q.question }}</p>
+          <p class="text-meta text-graphite-soft mt-1 italic">Answer: {{ q.answer }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="lesson-section mt-10 md:mt-12 border-t border-rule pt-8 md:pt-10">
+    <p class="eyebrow">Exit ticket</p>
+    <ul class="mt-4 space-y-3">
+      {% for e in c.exit_ticket %}
+        <li>
+          <p class="text-body-lg">{{ e.prompt }}</p>
+          <p class="text-meta text-graphite-soft mt-1 italic">Looking for: {{ e.expected }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if c.differentiation %}
+  <section class="lesson-section mt-10 md:mt-12 border-t border-rule pt-8 md:pt-10 grid sm:grid-cols-2 gap-8 md:gap-10">
+    <div>
+      <p class="eyebrow">Extension</p>
+      <ul class="mt-3 space-y-2">{% for x in c.differentiation.extension %}<li class="flex gap-2"><span class="text-schist shrink-0">·</span><span>{{ x }}</span></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <p class="eyebrow">Support</p>
+      <ul class="mt-3 space-y-2">{% for x in c.differentiation.support %}<li class="flex gap-2"><span class="text-schist shrink-0">·</span><span>{{ x }}</span></li>{% endfor %}</ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if c.te_reo_glossary %}
+  <section class="lesson-section mt-10 md:mt-12 border-t border-rule pt-8 md:pt-10">
+    <p class="eyebrow">Te reo Māori glossary</p>
+    <dl class="mt-4 space-y-4">
+      {% for t in c.te_reo_glossary %}
+        <div class="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-4">
+          <dt class="font-display text-lg">{{ t.term }}</dt>
+          <dd>
+            <p>{{ t.translation }}</p>
+            {% if t.usage_note %}<p class="text-meta text-schist mt-1">{{ t.usage_note }}</p>{% endif %}
+          </dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if c.suggested_resources %}
+  <section class="lesson-section mt-10 md:mt-12 border-t border-rule pt-8 md:pt-10">
+    <p class="eyebrow">If you have time — free NZ providers</p>
+    <ul class="mt-4 space-y-4">
+      {% for r in c.suggested_resources %}
+        <li>
+          <p class="flex items-baseline gap-2 flex-wrap"><span class="chip">{{ r.provider }}</span> <span class="font-display text-lg">{{ r.title }}</span></p>
+          <p class="text-graphite-soft mt-1">{{ r.why }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% endwith %}
+
+  <footer class="mt-14 md:mt-16 border-t border-rule pt-6 flex items-center justify-between gap-3 flex-wrap text-meta text-schist no-print">
+    <span>Drafted by FinEd Studio · review carefully before teaching</span>
+    <form method="post" action="{% url 'lessons:delete' lesson.pk %}" onsubmit="return confirm('Delete this lesson?');">
+      {% csrf_token %}
+      <button type="submit" class="bg-transparent border-0 cursor-pointer text-meta text-schist hover:text-oxide underline decoration-rule decoration-1 underline-offset-4 hover:decoration-oxide">Delete</button>
+    </form>
+  </footer>
+</article>
+{% endblock %}

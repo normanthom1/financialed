@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Term report — {{ school.name }} — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-12 print:py-0">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 no-print mb-6">
+    <a href="{% url 'principal:coverage' %}" class="text-meta text-graphite-soft no-underline hover:text-oxide">← Coverage</a>
+    <button onclick="window.print()" class="btn-primary">Print or save PDF</button>
+  </div>
+
+  <header class="border-b border-rule pb-8 print:border-black">
+    <p class="eyebrow">Financial education · coverage report</p>
+    <h1 class="font-display text-display-lg md:text-display-xl mt-3">{{ school.name }}</h1>
+    <hr class="rule-accent" />
+    <p class="text-graphite-soft text-body-lg mt-4">Generated {% now "j F Y" %} · curriculum strand: Y1–10 financial education (preview)</p>
+  </header>
+
+  <section class="mt-10">
+    <h2 class="font-display text-display-md">At a glance</h2>
+    <div class="mt-4 grid grid-cols-3 gap-4 border-y border-rule py-6">
+      <div>
+        <p class="eyebrow">Classes</p>
+        <p class="font-display text-2xl md:text-3xl mt-1">{{ columns|length }}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Lessons</p>
+        <p class="font-display text-2xl md:text-3xl mt-1">{{ lessons|length }}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Gaps</p>
+        <p class="font-display text-2xl md:text-3xl mt-1 text-oxide">{{ gaps|length }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-10 page-break">
+    <h2 class="font-display text-display-md">Coverage map</h2>
+    <div class="mt-4 overflow-x-auto scrollbar-thin print:overflow-visible">
+      <table class="w-full border-collapse text-meta">
+        <thead>
+          <tr>
+            <th class="text-left eyebrow border-b border-graphite p-2 min-w-[14rem] md:min-w-[18rem]">Objective</th>
+            {% for col in columns %}
+              <th class="text-center eyebrow border-b border-graphite p-2 min-w-[4rem]">{{ col.name }}</th>
+            {% endfor %}
+            <th class="text-right eyebrow border-b border-graphite p-2">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for strand_row in rows %}
+            <tr><td colspan="{{ columns|length|add:'2' }}" class="pt-4 pb-1 eyebrow text-oxide">{{ strand_row.strand.code }} · {{ strand_row.strand.name }}</td></tr>
+            {% for row in strand_row.rows %}
+            <tr class="border-b border-rule align-top">
+              <td class="py-2 pr-3">
+                <p class="font-mono text-code text-schist">{{ row.objective.code }}</p>
+                <p class="text-graphite">{{ row.objective.description }}</p>
+              </td>
+              {% for cell in row.cells %}
+                <td class="text-center heatmap-cell font-mono
+                           {% if cell.bucket == 0 %}bg-cover-0{% elif cell.bucket == 1 %}bg-cover-1{% elif cell.bucket == 2 %}bg-cover-2{% else %}bg-cover-3 text-paper{% endif %}">
+                  {{ cell.n }}
+                </td>
+              {% endfor %}
+              <td class="text-right font-mono py-2 pl-2">{{ row.total }}</td>
+            </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% if gaps %}
+  <section class="mt-12 page-break">
+    <h2 class="font-display text-display-md">Gap summary</h2>
+    <p class="text-graphite-soft mt-2">These objectives have not yet been covered by any lesson in this school.</p>
+    <ul class="mt-4 space-y-2">
+      {% for g in gaps %}
+        <li><span class="font-mono text-code text-schist mr-2">{{ g.code }}</span>{{ g.description }} <span class="text-meta text-schist">(Year {{ g.year_level }})</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="mt-12 page-break">
+    <h2 class="font-display text-display-md">Lessons delivered</h2>
+    {% if lessons %}
+      <div class="mt-4 overflow-x-auto scrollbar-thin print:overflow-visible">
+        <table class="w-full text-meta border-collapse">
+          <thead>
+            <tr>
+              <th class="text-left eyebrow border-b border-graphite p-2">Class</th>
+              <th class="text-left eyebrow border-b border-graphite p-2">Lesson</th>
+              <th class="text-left eyebrow border-b border-graphite p-2">Teacher</th>
+              <th class="text-left eyebrow border-b border-graphite p-2">Date</th>
+              <th class="text-left eyebrow border-b border-graphite p-2">Objectives</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for l in lessons %}
+              <tr class="border-b border-rule align-top">
+                <td class="p-2 whitespace-nowrap">{{ l.school_class.name|default:"—" }}</td>
+                <td class="p-2">{{ l.topic }}</td>
+                <td class="p-2 whitespace-nowrap">{{ l.teacher.email }}</td>
+                <td class="p-2 whitespace-nowrap">{{ l.created_at|date:"j M" }}</td>
+                <td class="p-2 font-mono text-code">{% for o in l.objectives_covered.all %}{{ o.code }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-graphite-soft mt-4">No lessons delivered yet.</p>
+    {% endif %}
+  </section>
+
+  <footer class="mt-12 md:mt-16 pt-4 border-t border-rule text-meta text-schist">
+    {{ school.name }} · prepared by {{ request.user.email }} · {% now "j F Y" %} · FinEd Studio (preview)
+  </footer>
+</section>
+{% endblock %}

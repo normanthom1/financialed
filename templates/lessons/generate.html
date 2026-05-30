@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Drafting — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 md:px-6 py-16 md:py-28 text-center"
+         x-data="{ messages: ['Reading the curriculum…', 'Drafting the hook…', 'Sketching the worksheet…', 'Picking te reo terms…', 'Tagging objectives covered…'], i: 0 }"
+         x-init="setInterval(() => { i = (i + 1) % messages.length }, 1500)">
+  <p class="eyebrow">Drafting</p>
+  <h1 class="font-display text-display-lg mt-2">{{ lesson.topic }}</h1>
+  <p class="text-schist text-meta mt-2 font-mono">Year {{ lesson.year_level }} · {{ lesson.strand.code }} · {{ lesson.minutes }} min</p>
+
+  <div class="mt-14 flex flex-col items-center gap-6">
+    <div class="h-[2px] w-32 bg-rule overflow-hidden relative" aria-hidden="true">
+      <div class="absolute inset-y-0 left-0 w-1/3 bg-oxide animate-[slide_1.4s_ease-in-out_infinite]"></div>
+    </div>
+    <p class="text-graphite-soft" x-text="messages[i]">Reading the curriculum…</p>
+  </div>
+
+  <form hx-post="{% url 'lessons:generate' lesson.pk %}"
+        hx-trigger="load delay:200ms"
+        hx-swap="outerHTML"
+        hx-target="#generate-form-wrap">
+    {% csrf_token %}
+    <div id="generate-form-wrap"></div>
+  </form>
+
+  <style>
+    @keyframes slide { 0%{left:-33%} 100%{left:100%} }
+  </style>
+</section>
+{% endblock %}

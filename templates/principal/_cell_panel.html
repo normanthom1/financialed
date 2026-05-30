@@ -1,0 +1,19 @@
+<p class="eyebrow">{{ col_name }}</p>
+<p class="font-mono text-code text-schist mt-1">{{ objective.code }}</p>
+<h2 class="font-display text-display-md mt-2">{{ objective.description }}</h2>
+<hr class="rule-accent" />
+
+{% if lessons %}
+  <ul class="mt-6 space-y-5">
+    {% for l in lessons %}
+      <li class="border-b border-rule pb-4">
+        <a href="{% url 'lessons:detail' l.pk %}" class="no-underline block">
+          <p class="font-display text-lg text-graphite hover:text-oxide transition">{{ l.topic }}</p>
+        </a>
+        <p class="text-meta text-schist mt-1">{{ l.teacher.email }} · {{ l.created_at|date:"j M Y" }} · {{ l.minutes }} min</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="mt-6 text-graphite-soft">No lessons covering this objective for {{ col_name }} yet.</p>
+{% endif %}

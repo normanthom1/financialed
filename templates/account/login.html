@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Sign in — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-md mx-auto px-4 md:px-6 py-10 md:py-20">
+  <p class="eyebrow">Welcome back</p>
+  <h1 class="font-display text-display-lg mt-2">Sign in</h1>
+  <hr class="rule-accent" />
+
+  <form method="post" action="{% url 'account_login' %}" class="space-y-7 mt-8">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <p class="text-error text-meta">{{ form.non_field_errors.0 }}</p>
+    {% endif %}
+
+    <label class="field">
+      <span class="label">Email</span>
+      <input type="email" name="login" required autofocus value="{{ form.login.value|default_if_none:'' }}" class="field-input" placeholder="you@school.nz" />
+      {% if form.login.errors %}<p class="text-error text-meta mt-1">{{ form.login.errors.0 }}</p>{% endif %}
+    </label>
+
+    <label class="field">
+      <span class="label">Password</span>
+      <input type="password" name="password" required class="field-input" />
+      {% if form.password.errors %}<p class="text-error text-meta mt-1">{{ form.password.errors.0 }}</p>{% endif %}
+    </label>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+      <button type="submit" class="btn-primary w-full sm:w-auto">Sign in</button>
+      <a href="{% url 'account_signup' %}" class="text-meta text-graphite-soft no-underline hover:text-oxide">Create an account →</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

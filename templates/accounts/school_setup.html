@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Set up your school — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-2xl mx-auto px-4 md:px-6 py-10 md:py-16">
+  <p class="eyebrow">Almost there</p>
+  <h1 class="font-display text-display-lg mt-2">Set up your school</h1>
+  <hr class="rule-accent" />
+  <p class="text-graphite-soft text-body-lg mt-4 max-w-reading">Create the school you teach at so you can add classes, invite colleagues, and see coverage across the strand. You'll be set up as principal — change that later if needed.</p>
+
+  <form method="post" class="space-y-7 mt-10">
+    {% csrf_token %}
+    <label class="field">
+      <span class="label">School name</span>
+      <input type="text" name="name" required value="{{ form.name.value|default:'' }}" class="field-input" placeholder="Wellington East School" />
+      {% if form.name.errors %}<p class="text-error text-meta mt-1">{{ form.name.errors.0 }}</p>{% endif %}
+    </label>
+    <label class="field">
+      <span class="label">Region (optional)</span>
+      <input type="text" name="region" value="{{ form.region.value|default:'' }}" class="field-input" placeholder="Wellington" />
+    </label>
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+      <button type="submit" class="btn-primary">Create school</button>
+      <a href="{% url 'home' %}" class="btn-ghost">Skip for now</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Create account — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-md mx-auto px-4 md:px-6 py-10 md:py-20">
+  <p class="eyebrow">For NZ teachers and school leaders</p>
+  <h1 class="font-display text-display-lg mt-2">Create your account</h1>
+  <hr class="rule-accent" />
+  <p class="text-graphite-soft mt-4 text-body-lg">Plan curriculum-aligned financial education lessons in minutes — then track coverage across your school.</p>
+
+  <form method="post" action="{% url 'account_signup' %}" class="space-y-7 mt-8">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <p class="text-error text-meta">{{ form.non_field_errors.0 }}</p>
+    {% endif %}
+    {% if invite_email %}
+      <p class="chip-survey">Joining school via invite ({{ invite_email }})</p>
+      <input type="hidden" name="invite_token" value="{{ invite_token }}" />
+    {% endif %}
+
+    <label class="field">
+      <span class="label">School email</span>
+      <input type="email" name="email" required autofocus value="{{ form.email.value|default:'' }}" class="field-input" placeholder="you@school.nz" />
+      {% if form.email.errors %}<p class="text-error text-meta mt-1">{{ form.email.errors.0 }}</p>{% endif %}
+    </label>
+
+    <label class="field">
+      <span class="label">Password</span>
+      <input type="password" name="password1" required class="field-input" />
+      {% if form.password1.errors %}<p class="text-error text-meta mt-1">{{ form.password1.errors.0 }}</p>{% endif %}
+    </label>
+
+    <label class="field">
+      <span class="label">Confirm password</span>
+      <input type="password" name="password2" required class="field-input" />
+      {% if form.password2.errors %}<p class="text-error text-meta mt-1">{{ form.password2.errors.0 }}</p>{% endif %}
+    </label>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+      <button type="submit" class="btn-primary w-full sm:w-auto">Create account</button>
+      <a href="{% url 'account_login' %}" class="text-meta text-graphite-soft no-underline hover:text-oxide">Already have one? Sign in</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{
+  "version": "v1-preview",
+  "notice": "Preview structure. Will be re-mapped to the gazetted NZ Y1-10 financial education strand codes when published.",
+  "strands": [
+    {
+      "code": "FE.MB",
+      "name": "Money Basics",
+      "description": "Foundational financial concepts for early learners: identifying needs and wants, the role of money, simple earning, spending, and saving, and having a first bank account.",
+      "sort_order": 1,
+      "objectives": [
+        { "code": "FE.MB.1.1", "year_level": 1, "description": "Recognise that money is used to exchange for things we need and want." },
+        { "code": "FE.MB.1.2", "year_level": 1, "description": "Identify common NZ coins and notes by sight and value." },
+        { "code": "FE.MB.1.3", "year_level": 1, "description": "Sort everyday items into needs (kai, shelter, warmth) and wants (toys, treats)." },
+        { "code": "FE.MB.2.1", "year_level": 2, "description": "Describe simple ways people earn money (jobs, chores, selling things they make)." },
+        { "code": "FE.MB.2.2", "year_level": 2, "description": "Add and subtract small amounts of money to make and check change up to $20." },
+        { "code": "FE.MB.2.3", "year_level": 2, "description": "Explain why people save and give examples of short-term saving goals." },
+        { "code": "FE.MB.3.1", "year_level": 3, "description": "Compare prices to make value-for-money choices on simple purchases." },
+        { "code": "FE.MB.3.2", "year_level": 3, "description": "Describe how a bank account keeps money safe and how deposits and withdrawals work." },
+        { "code": "FE.MB.3.3", "year_level": 3, "description": "Set a savings goal, work out a weekly saving amount, and track progress." },
+        { "code": "FE.MB.4.1", "year_level": 4, "description": "Distinguish needs, wants and obligations (e.g. paying back borrowed money) in everyday decisions." },
+        { "code": "FE.MB.4.2", "year_level": 4, "description": "Explain the difference between cash, EFTPOS and contactless card payments." },
+        { "code": "FE.MB.4.3", "year_level": 4, "description": "Identify simple sources of income at home and in the community, including koha and gifting." },
+        { "code": "FE.MB.4.4", "year_level": 4, "description": "Recognise common forms of advertising and how they influence buying choices." }
+      ]
+    },
+    {
+      "code": "FE.MGT",
+      "name": "Managing Money",
+      "description": "Practical money management for older primary and intermediate students: budgeting, goal-setting, smart spending, the basics of borrowing and lending, and an introduction to interest.",
+      "sort_order": 2,
+      "objectives": [
+        { "code": "FE.MGT.5.1", "year_level": 5, "description": "Build a simple weekly budget that balances income, spending and saving for a stated goal." },
+        { "code": "FE.MGT.5.2", "year_level": 5, "description": "Explain the trade-off between spending now and saving for later (opportunity cost in plain language)." },
+        { "code": "FE.MGT.5.3", "year_level": 5, "description": "Compare two retailers' prices for the same item, including online vs in-store." },
+        { "code": "FE.MGT.6.1", "year_level": 6, "description": "Describe how borrowing works: principal, repayment, and the concept that borrowed money usually costs more to pay back." },
+        { "code": "FE.MGT.6.2", "year_level": 6, "description": "Calculate simple interest on small amounts over short periods." },
+        { "code": "FE.MGT.6.3", "year_level": 6, "description": "Distinguish between fixed costs (e.g. school fees) and variable costs (e.g. snacks) in a family budget context." },
+        { "code": "FE.MGT.7.1", "year_level": 7, "description": "Plan and justify a SMART savings goal over one term, including a backup plan if something goes wrong." },
+        { "code": "FE.MGT.7.2", "year_level": 7, "description": "Compare two everyday financial products (e.g. two savings accounts) on fees, interest and access." },
+        { "code": "FE.MGT.7.3", "year_level": 7, "description": "Explain why GST is added to most prices in Aotearoa and calculate GST on a simple total." },
+        { "code": "FE.MGT.7.4", "year_level": 7, "description": "Identify common online scams targeting young people and describe how to respond." },
+        { "code": "FE.MGT.8.1", "year_level": 8, "description": "Plan a one-week class enterprise or fundraiser, accounting for costs, pricing, and projected profit." },
+        { "code": "FE.MGT.8.2", "year_level": 8, "description": "Describe compound interest qualitatively and show how it benefits long-term savings." },
+        { "code": "FE.MGT.8.3", "year_level": 8, "description": "Discuss how cultural values (including manaakitanga and koha) influence personal financial choices." }
+      ]
+    },
+    {
+      "code": "FE.FDM",
+      "name": "Financial Decision-Making",
+      "description": "More complex financial concepts for senior years: compound interest, KiwiSaver basics, tax, insurance, investing fundamentals, and protecting yourself from scams and predatory lending.",
+      "sort_order": 3,
+      "objectives": [
+        { "code": "FE.FDM.9.1", "year_level": 9, "description": "Calculate compound interest over multiple years and explain its impact on both saving and debt." },
+        { "code": "FE.FDM.9.2", "year_level": 9, "description": "Describe KiwiSaver: contributions, employer match, government contribution, fund types, and the long-term effect of starting early." },
+        { "code": "FE.FDM.9.3", "year_level": 9, "description": "Compare credit options (credit card, BNPL, personal loan) on cost, repayment terms and risk." },
+        { "code": "FE.FDM.9.4", "year_level": 9, "description": "Describe how income tax works in NZ at a basic level, including PAYE and tax codes." },
+        { "code": "FE.FDM.9.5", "year_level": 9, "description": "Explain the purpose of common insurances (contents, vehicle, health) and how premiums relate to risk." },
+        { "code": "FE.FDM.10.1", "year_level": 10, "description": "Evaluate an investment option (e.g. KiwiSaver fund, term deposit, managed fund) on risk, return and liquidity." },
+        { "code": "FE.FDM.10.2", "year_level": 10, "description": "Build a realistic budget for a young person moving out (flatting), including rent, power, food, transport and savings." },
+        { "code": "FE.FDM.10.3", "year_level": 10, "description": "Identify predatory lending warning signs (truck shops, payday loans) and describe consumer protections in NZ." },
+        { "code": "FE.FDM.10.4", "year_level": 10, "description": "Use a payslip to identify gross pay, PAYE, KiwiSaver, student loan repayments and net pay." },
+        { "code": "FE.FDM.10.5", "year_level": 10, "description": "Critically evaluate a financial scam (text, email, phone) using common red flags and reporting paths." }
+      ]
+    }
+  ]
+}

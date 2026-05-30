@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Coverage — {{ school.name }} — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12" x-data="{ panelOpen: false }">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <p class="eyebrow">{{ school.name }} · coverage</p>
+      <h1 class="font-display text-display-lg mt-2">Financial education coverage</h1>
+      <hr class="rule-accent" />
+      <p class="text-graphite-soft text-meta mt-3 max-w-reading">{{ pct_covered }}% of objectives have at least one lesson covering them ({{ objectives_uncovered }} not yet touched of {{ objectives_total }}).</p>
+    </div>
+    <div class="flex items-center gap-2 actions w-full md:w-auto">
+      <div role="tablist" class="flex border border-rule">
+        <a href="?axis=class" role="tab" class="px-3 py-2 text-meta font-mono no-underline transition {% if axis == 'class' %}bg-graphite text-paper{% else %}text-graphite-soft hover:bg-dust{% endif %}">by class</a>
+        <a href="?axis=year" role="tab" class="px-3 py-2 text-meta font-mono no-underline transition {% if axis == 'year' %}bg-graphite text-paper{% else %}text-graphite-soft hover:bg-dust{% endif %}">by year</a>
+      </div>
+      <a href="{% url 'principal:report' %}" class="btn-primary ml-auto md:ml-0">Term report</a>
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-center gap-x-5 gap-y-2 flex-wrap text-meta text-schist no-print">
+    <span class="eyebrow">Legend</span>
+    <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 bg-cover-0 border border-rule"></span>not yet</span>
+    <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 bg-cover-1 border border-rule"></span>1</span>
+    <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 bg-cover-2 border border-rule"></span>2</span>
+    <span class="flex items-center gap-2"><span class="inline-block w-4 h-4 bg-cover-3 border border-rule"></span>3+</span>
+  </div>
+
+  {% if columns %}
+  <p class="text-meta text-schist mt-3 md:hidden italic">← swipe to see all classes →</p>
+
+  <div class="mt-4 md:mt-8 relative">
+    <div class="overflow-x-auto scrollbar-thin border border-rule">
+      <table class="w-full border-collapse">
+        <thead>
+          <tr>
+            <th scope="col" class="bg-paper p-3 text-left eyebrow border-b border-r border-rule sticky left-0 z-20 min-w-[14rem] max-w-[14rem] md:min-w-[18rem] md:max-w-[20rem]">Objective</th>
+            {% for col in columns %}
+              <th scope="col" class="bg-paper p-3 eyebrow text-center border-b border-r border-rule whitespace-nowrap min-w-[5rem]">
+                {% if axis == 'class' %}{{ col.name }}<br><span class="text-schist font-normal normal-case tracking-normal">Y{{ col.year_level }}</span>{% else %}Y{{ col }}{% endif %}
+              </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for strand_row in rows %}
+            <tr>
+              <td colspan="{{ columns|length|add:'1' }}" class="bg-dust/60 px-3 py-2 border-b border-rule sticky left-0">
+                <p class="eyebrow text-graphite">{{ strand_row.strand.code }} · {{ strand_row.strand.name }}</p>
+              </td>
+            </tr>
+            {% for row in strand_row.rows %}
+            <tr class="group">
+              <td scope="row" class="bg-paper p-3 border-b border-r border-rule sticky left-0 z-10 align-top min-w-[14rem] max-w-[14rem] md:min-w-[18rem] md:max-w-[20rem]">
+                <p class="font-mono text-code text-schist">{{ row.objective.code }}</p>
+                <p class="text-meta text-graphite mt-0.5">{{ row.objective.description }}</p>
+              </td>
+              {% for cell in row.cells %}
+                <td class="border-b border-r border-rule p-0 heatmap-cell">
+                  <button type="button"
+                          hx-get="{% url 'principal:coverage_cell' %}?objective={{ row.objective.pk }}&col={% if axis == 'class' %}{{ cell.col.pk }}{% else %}{{ cell.col }}{% endif %}&axis={{ axis }}"
+                          hx-target="#cell-panel-body"
+                          hx-swap="innerHTML"
+                          @click="panelOpen = true"
+                          aria-label="{{ row.objective.code }}: {{ cell.n }} lessons"
+                          class="w-full aspect-square min-h-[44px] flex items-center justify-center transition relative
+                                 hover:outline hover:outline-2 hover:-outline-offset-2 hover:outline-oxide
+                                 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-oxide
+                                 {% if cell.bucket == 0 %}bg-cover-0 text-schist{% elif cell.bucket == 1 %}bg-cover-1 text-graphite{% elif cell.bucket == 2 %}bg-cover-2 text-graphite{% else %}bg-cover-3 text-paper{% endif %}">
+                    <span class="font-mono text-base">{{ cell.n }}</span>
+                  </button>
+                </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {# Backdrop on mobile only #}
+  <div x-show="panelOpen" x-cloak
+       x-transition.opacity.duration.200ms
+       @click="panelOpen = false"
+       class="fixed inset-0 bg-graphite/30 z-30 md:hidden"></div>
+
+  {# Drawer: bottom sheet < md, right drawer >= md #}
+  <aside x-show="panelOpen"
+         x-cloak
+         x-transition:enter="transition transform ease-out duration-200"
+         x-transition:enter-start="translate-y-full md:translate-y-0 md:translate-x-full"
+         x-transition:enter-end="translate-y-0 md:translate-x-0"
+         x-transition:leave="transition transform ease-in duration-150"
+         x-transition:leave-start="translate-y-0 md:translate-x-0"
+         x-transition:leave-end="translate-y-full md:translate-y-0 md:translate-x-full"
+         @keydown.escape.window="panelOpen = false"
+         class="fixed inset-x-0 bottom-0 md:inset-y-0 md:right-0 md:left-auto md:bottom-auto
+                bg-paper border-t md:border-t-0 md:border-l border-rule
+                max-h-[80vh] md:max-h-none md:w-[420px] md:h-full
+                shadow-2xl z-40 overflow-y-auto"
+         role="dialog" aria-modal="true">
+    <div class="px-5 md:px-6 py-4 md:py-5 border-b border-rule flex items-center justify-between sticky top-0 bg-paper z-10">
+      <p class="eyebrow">Cell detail</p>
+      <button @click="panelOpen = false" aria-label="Close" class="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-schist hover:text-oxide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cell-panel-body" class="px-5 md:px-6 py-5"></div>
+  </aside>
+
+  {% else %}
+    <div class="mt-10 md:mt-12 card text-center">
+      <p class="eyebrow">No classes yet</p>
+      <h2 class="font-display text-display-md mt-2">Add some classes to start tracking.</h2>
+      <hr class="rule-accent mx-auto" />
+      <a href="{% url 'accounts:classes' %}" class="btn-primary mt-6">Add classes</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

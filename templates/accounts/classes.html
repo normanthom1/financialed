@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Classes — {{ school.name }} — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-16">
+  <p class="eyebrow">{{ school.name }}</p>
+  <h1 class="font-display text-display-lg mt-2">Classes</h1>
+  <hr class="rule-accent" />
+  <p class="text-graphite-soft mt-4 max-w-reading">Add the classes in your school so teachers can tag lessons and the coverage heatmap has columns to fill.</p>
+
+  <div class="grid md:grid-cols-2 gap-5 md:gap-8 mt-10 md:mt-12">
+    <div class="card">
+      <p class="eyebrow">Add one class</p>
+      <h2 class="font-display text-display-md mt-2">Quick add</h2>
+      <hr class="rule-accent" />
+      <form method="post" class="space-y-6 mt-6">
+        {% csrf_token %}
+        <label class="field">
+          <span class="label">Class name</span>
+          <input type="text" name="name" required class="field-input" placeholder="Room 12" />
+        </label>
+        <label class="field">
+          <span class="label">Year level</span>
+          <input type="number" name="year_level" required min="1" max="10" class="field-input" />
+        </label>
+        <button type="submit" class="btn-primary w-full sm:w-auto">Add class</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Or upload a CSV</p>
+      <h2 class="font-display text-display-md mt-2">Bulk import</h2>
+      <hr class="rule-accent" />
+      <p class="text-meta text-schist mt-4">CSV with two columns: <code class="font-mono">class_name,year_level</code>.</p>
+      <form method="post" enctype="multipart/form-data" class="space-y-5 mt-6">
+        {% csrf_token %}
+        <input type="hidden" name="csv_upload" value="1" />
+        <input type="file" name="file" accept=".csv" required class="field-input file:bg-dust file:border-0 file:px-3 file:py-1 file:mr-3 file:font-mono file:text-meta" />
+        <button type="submit" class="btn-primary w-full sm:w-auto">Import</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-14 md:mt-16">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <p class="eyebrow">Current classes ({{ classes|length }})</p>
+      {% if user.is_principal %}<a href="{% url 'accounts:invites' %}" class="text-meta no-underline text-oxide hover:text-oxide-dim">Invite teachers →</a>{% endif %}
+    </div>
+    {% if classes %}
+      <div class="mt-4 border-t border-rule">
+        {% for c in classes %}
+          <div class="border-b border-rule py-4 flex items-center justify-between gap-3">
+            <p class="font-display text-lg">{{ c.name }}</p>
+            <p class="font-mono text-code text-schist">Year {{ c.year_level }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-graphite-soft mt-4">No classes yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+<div class="max-w-2xl mx-auto px-4 md:px-6 py-12 text-center">
+  <p class="eyebrow text-error">Generation failed</p>
+  <h2 class="font-display text-display-md mt-2">We couldn't draft this lesson.</h2>
+  <hr class="rule-accent mx-auto" />
+  <pre class="bg-paper-deep border border-rule p-4 mt-6 text-meta text-left overflow-auto font-mono">{{ error }}</pre>
+  <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+    <a href="{% url 'lessons:generate' lesson.pk %}" class="btn-primary">Try again</a>
+    <a href="{% url 'lessons:list' %}" class="btn-ghost">Back to lessons</a>
+  </div>
+</div>

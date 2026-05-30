@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign out — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-md mx-auto px-4 md:px-6 py-10 md:py-20">
+  <p class="eyebrow">Confirm</p>
+  <h1 class="font-display text-display-lg mt-2">Sign out?</h1>
+  <hr class="rule-accent" />
+  <form method="post" action="{% url 'account_logout' %}" class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+    {% csrf_token %}
+    <button type="submit" class="btn-primary">Sign me out</button>
+    <a href="{% url 'home' %}" class="btn-ghost">Cancel</a>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}FinEd Studio — financial education planning for NZ schools{% endblock %}
+{% block content %}
+
+{% if user.is_authenticated %}
+{# ---------- Authed dashboard ---------- #}
+<section class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-14">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <p class="eyebrow">{% now "l j F" %}</p>
+      <h1 class="font-display text-display-lg md:text-display-xl mt-2">Kia ora, {{ user.display_name|default:user.email }}.</h1>
+      <hr class="rule-accent" />
+      <p class="text-graphite-soft text-body-lg mt-3 max-w-reading">
+        {% if recent_lessons %}You've drafted {{ lesson_count }} lesson{{ lesson_count|pluralize }} so far. Pick up where you left off, or start a new one.{% else %}This is the quiet place to plan a financial education lesson — start one when you're ready.{% endif %}
+      </p>
+    </div>
+    <div class="actions hidden md:block">
+      <a href="{% url 'lessons:create' %}" class="btn-primary">+ Plan a lesson</a>
+    </div>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 gap-6">
+    <article class="card md:col-span-7">
+      <div class="flex items-center justify-between gap-3">
+        <p class="eyebrow">Recent</p>
+        <a href="{% url 'lessons:list' %}" class="text-meta no-underline text-survey">All lessons →</a>
+      </div>
+      <h2 class="font-display text-display-md mt-2">Your last few drafts</h2>
+      <hr class="rule-accent" />
+      {% if recent_lessons %}
+        <ul class="mt-4 divide-y divide-rule">
+          {% for lesson in recent_lessons %}
+            <li>
+              <a href="{% url 'lessons:detail' lesson.pk %}" class="no-underline block py-4 hover:bg-dust/40 -mx-3 px-3 transition">
+                <div class="flex items-baseline justify-between gap-4">
+                  <p class="font-display text-lg md:text-xl text-graphite">{{ lesson.topic }}</p>
+                  <span class="chip-mono shrink-0">Y{{ lesson.year_level }}</span>
+                </div>
+                <p class="text-meta text-schist mt-1">{{ lesson.strand.code }} · {{ lesson.strand.name }} · {{ lesson.created_at|date:"D j M" }}</p>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-graphite-soft mt-4">Nothing drafted yet.</p>
+        <a href="{% url 'lessons:create' %}" class="btn-primary mt-6 w-full md:w-auto">Plan your first lesson</a>
+      {% endif %}
+    </article>
+
+    <aside class="md:col-span-5 flex flex-col gap-6">
+      {% if user.is_principal and user.school %}
+        <article class="card">
+          <p class="eyebrow">{{ user.school.name }}</p>
+          <h2 class="font-display text-display-md mt-2">Coverage so far</h2>
+          <hr class="rule-accent" />
+          <div class="mt-5 flex items-baseline gap-3">
+            <span class="font-display text-[44px] leading-none">{{ coverage_pct }}<span class="text-display-md text-schist">%</span></span>
+            <p class="text-meta text-schist">of {{ total_objectives }} objectives touched at least once</p>
+          </div>
+          <div class="mt-4 h-2 bg-cover-0 border border-rule overflow-hidden" aria-hidden="true">
+            <div class="h-full bg-cover-3" style="width: {{ coverage_pct }}%"></div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href="{% url 'principal:coverage' %}" class="btn-ghost">Heatmap</a>
+            <a href="{% url 'principal:report' %}" class="btn-ghost">Term report</a>
+          </div>
+        </article>
+      {% endif %}
+
+      <article class="card">
+        <p class="eyebrow">Shortcuts</p>
+        <h2 class="font-display text-display-md mt-2">Today's tools</h2>
+        <hr class="rule-accent" />
+        <ul class="mt-4 divide-y divide-rule">
+          <li>
+            <a href="{% url 'lessons:create' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-oxide transition">
+              <span class="font-display text-lg">Plan a lesson</span>
+              <span class="font-mono text-meta text-schist">{{ lesson_count }} drafted</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'lessons:list' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-oxide transition">
+              <span class="font-display text-lg">My lessons</span>
+              <span class="font-mono text-meta text-schist">→</span>
+            </a>
+          </li>
+          {% if not user.school_id %}
+          <li>
+            <a href="{% url 'accounts:setup' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-oxide transition">
+              <span class="font-display text-lg">Set up your school</span>
+              <span class="chip-survey">recommended</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </article>
+    </aside>
+  </div>
+
+  <div class="mt-8 md:hidden actions">
+    <a href="{% url 'lessons:create' %}" class="btn-primary w-full">+ Plan a lesson</a>
+  </div>
+</section>
+
+{% else %}
+{# ---------- Unauth marketing ---------- #}
+<section class="max-w-7xl mx-auto px-4 md:px-6 pt-10 md:pt-20 pb-14">
+  <div class="grid md:grid-cols-12 gap-10 items-start">
+    <div class="md:col-span-7">
+      <p class="eyebrow">Financial education · Year 1–10 · Aotearoa NZ</p>
+      <h1 class="font-display text-display-lg md:text-display-xl mt-3">Lesson planning for the strand that's about to become required.</h1>
+      <hr class="rule-accent" />
+      <p class="text-body-lg text-graphite-soft mt-5 max-w-reading">From 2027, financial education becomes a required strand of the Y1–10 social sciences curriculum. FinEd Studio drafts a curriculum-aligned lesson in under a minute — and quietly builds the coverage record your principal will need at ERO time.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="{% url 'account_signup' %}" class="btn-primary">Get started</a>
+        <a href="{% url 'account_login' %}" class="btn-ghost">I have an account</a>
+      </div>
+      <p class="text-meta text-schist mt-6 max-w-reading">Three free lessons while you decide. No card required.</p>
+    </div>
+
+    <aside class="md:col-span-5 md:pt-6">
+      <article class="card relative">
+        <p class="eyebrow">Specimen card</p>
+        <h2 class="font-display text-display-md mt-1">Needs vs wants at the supermarket</h2>
+        <p class="text-meta text-schist mt-1">Year 4 · 45 minutes · FE.MB</p>
+        <hr class="rule-accent" />
+        <dl class="mt-4 space-y-3 text-meta">
+          <div class="flex gap-3"><dt class="eyebrow w-24 shrink-0">Hook</dt><dd>3 min · sort grocery photos into "could live without" and "couldn't".</dd></div>
+          <div class="flex gap-3"><dt class="eyebrow w-24 shrink-0">Main</dt><dd>35 min · paired sort game with $20 budget cards.</dd></div>
+          <div class="flex gap-3"><dt class="eyebrow w-24 shrink-0">Wrap</dt><dd>5 min · share one need and one want they noticed.</dd></div>
+        </dl>
+        <div class="mt-5 pt-4 border-t border-rule flex flex-wrap items-center gap-2">
+          <span class="chip-mono">FE.MB.4.1</span>
+          <span class="chip-mono">FE.MB.4.4</span>
+          <span class="chip">kai · whānau</span>
+        </div>
+      </article>
+    </aside>
+  </div>
+</section>
+
+<section class="border-t border-rule">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-14 grid md:grid-cols-3 gap-10">
+    <div>
+      <p class="eyebrow">01 · Curriculum-aligned</p>
+      <h3 class="font-display text-display-md mt-2">Every lesson tagged</h3>
+      <p class="text-graphite-soft text-body mt-3">Each plan automatically marks the Y1–10 financial education objectives it covers — so the coverage record builds itself.</p>
+    </div>
+    <div>
+      <p class="eyebrow">02 · Te ao Māori</p>
+      <h3 class="font-display text-display-md mt-2">Bilingual glossary</h3>
+      <p class="text-graphite-soft text-body mt-3">Optional te reo financial vocabulary, chosen contextually for the topic and year level — not a token sprinkle.</p>
+    </div>
+    <div>
+      <p class="eyebrow">03 · Made for paper</p>
+      <h3 class="font-display text-display-md mt-2">Print-first layouts</h3>
+      <p class="text-graphite-soft text-body mt-3">Lessons typeset for A4 so the staffroom photocopier output is the deliverable, not a screenshot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-rule bg-paper-deep">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-14 grid md:grid-cols-2 gap-10 items-start">
+    <div>
+      <p class="eyebrow">Two surfaces · one data flow</p>
+      <h2 class="font-display text-display-lg mt-2">Useful on Sunday night. Useful at ERO time.</h2>
+      <hr class="rule-accent" />
+      <p class="text-body-lg text-graphite-soft mt-4 max-w-reading">Teachers get a lesson kit they actually want to use. Principals get a quietly-built coverage record from the same lessons — no extra logging, no spreadsheets.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <article class="card">
+        <p class="eyebrow">For teachers</p>
+        <h3 class="font-display text-display-md mt-1">Sunday night</h3>
+        <hr class="rule-accent" />
+        <p class="text-meta text-graphite-soft mt-3">Pick year + topic + minutes. Get a printable lesson plan, worksheet, exit ticket, and te reo glossary.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">For principals</p>
+        <h3 class="font-display text-display-md mt-1">ERO time</h3>
+        <hr class="rule-accent" />
+        <p class="text-meta text-graphite-soft mt-3">A live coverage heatmap across classes, plus an export-ready term report. Built quietly while teachers plan.</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

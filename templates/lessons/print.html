@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.topic }} — print{% endblock %}
+{% block content %}
+<article class="max-w-reading mx-auto px-4 md:px-6 py-8 md:py-12 print:py-0">
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center sm:justify-between gap-2 no-print mb-6">
+    <a href="{% url 'lessons:detail' lesson.pk %}" class="text-meta text-graphite-soft no-underline hover:text-oxide">← Back</a>
+    <button onclick="window.print()" class="btn-primary">Print or save as PDF</button>
+  </div>
+
+  <header>
+    <p class="eyebrow">Year {{ lesson.year_level }} · {{ lesson.minutes }} min · {{ lesson.strand.code }} {{ lesson.strand.name }}</p>
+    <h1 class="font-display text-display-lg mt-2">{{ lesson.topic }}</h1>
+    <hr class="rule-accent" />
+    {% if lesson.objectives_covered.all %}
+      <p class="text-meta text-schist mt-4">Objectives covered:
+        {% for obj in lesson.objectives_covered.all %}<span class="font-mono">{{ obj.code }}</span>{% if not forloop.last %}, {% endif %}{% endfor %}
+      </p>
+    {% endif %}
+  </header>
+
+  {% with c=content %}
+  <section class="lesson-section mt-8">
+    <h2 class="font-display text-display-md">Learning intentions</h2>
+    <ul class="mt-2 space-y-1">{% for li in c.learning_intentions %}<li>· {{ li }}</li>{% endfor %}</ul>
+  </section>
+  <section class="lesson-section mt-6">
+    <h2 class="font-display text-display-md">Success criteria</h2>
+    <ul class="mt-2 space-y-1">{% for sc in c.success_criteria %}<li>· {{ sc }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="lesson-section mt-8">
+    <h2 class="font-display text-display-md">Lesson outline</h2>
+    <div class="mt-3 space-y-5">
+      {% for section in c.lesson_outline %}
+        <div>
+          <p class="font-display text-xl">{{ section.name }} <span class="font-mono text-meta text-schist">· {{ section.minutes }} min</span></p>
+          <p class="eyebrow mt-1">Teacher</p>
+          <ul>{% for a in section.teacher_actions %}<li>· {{ a }}</li>{% endfor %}</ul>
+          <p class="eyebrow mt-2">Students</p>
+          <ul>{% for t in section.student_tasks %}<li>· {{ t }}</li>{% endfor %}</ul>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="page-break lesson-section mt-8">
+    <h2 class="font-display text-display-md">Worksheet</h2>
+    <ol class="mt-3 space-y-4">
+      {% for q in c.worksheet_questions %}
+        <li><p>{{ forloop.counter }}. {{ q.question }}</p><p class="text-meta italic">Answer: {{ q.answer }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="lesson-section mt-6">
+    <h2 class="font-display text-display-md">Exit ticket</h2>
+    <ul class="mt-2 space-y-2">{% for e in c.exit_ticket %}<li>· {{ e.prompt }} <span class="text-meta italic">(looking for: {{ e.expected }})</span></li>{% endfor %}</ul>
+  </section>
+
+  {% if c.te_reo_glossary %}
+  <section class="lesson-section mt-6">
+    <h2 class="font-display text-display-md">Te reo Māori glossary</h2>
+    <ul class="mt-2 space-y-1">{% for t in c.te_reo_glossary %}<li><strong>{{ t.term }}</strong> — {{ t.translation }}{% if t.usage_note %} · <span class="text-meta italic">{{ t.usage_note }}</span>{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% endwith %}
+
+  <footer class="mt-12 pt-4 border-t border-rule text-meta text-schist">
+    FinEd Studio · {{ lesson.teacher.email }} · {{ lesson.created_at|date:"j F Y" }}
+  </footer>
+</article>
+{% endblock %}

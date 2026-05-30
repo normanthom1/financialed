@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My lessons — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-16">
+  <div class="flex items-end justify-between gap-4 flex-wrap">
+    <div>
+      <p class="eyebrow">Your library</p>
+      <h1 class="font-display text-display-lg mt-2">My lessons</h1>
+      <hr class="rule-accent" />
+    </div>
+    <a href="{% url 'lessons:create' %}" class="btn-primary hidden sm:inline-flex">+ Plan a new lesson</a>
+  </div>
+
+  <form class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 items-end border-b border-rule pb-7"
+        hx-get="{% url 'lessons:list' %}"
+        hx-trigger="change"
+        hx-target="#lesson-rows"
+        hx-swap="outerHTML"
+        hx-push-url="true">
+    <label class="field">
+      <span class="label">Year</span>
+      <select name="year" class="field-select">
+        <option value="">All years</option>
+        {% for y in year_choices %}
+          <option value="{{ y }}" {% if selected_year == y %}selected{% endif %}>Year {{ y }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">
+      <span class="label">Strand</span>
+      <select name="strand" class="field-select">
+        <option value="">All strands</option>
+        {% for s in strands %}
+          <option value="{{ s.pk }}" {% if selected_strand == s.pk %}selected{% endif %}>{{ s.code }} {{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+
+  {% include "lessons/_list_rows.html" %}
+
+  <a href="{% url 'lessons:create' %}" class="btn-primary mt-8 w-full sm:hidden">+ Plan a new lesson</a>
+</section>
+{% endblock %}

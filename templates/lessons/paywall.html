@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Free limit reached — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-2xl mx-auto px-4 md:px-6 py-14 md:py-24 text-center">
+  <p class="eyebrow">You've used your free drafts</p>
+  <h1 class="font-display text-display-lg mt-2">Ngā mihi nui — thank you for trying it.</h1>
+  <hr class="rule-accent mx-auto" />
+  <p class="text-body-lg text-graphite-soft mt-6 max-w-reading mx-auto">You've drafted {{ limit }} lessons on the free tier. Paid plans (individual + school site licences) are coming soon. If you'd like early access, drop us a line.</p>
+  <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+    <a href="mailto:hello@finedstudio.test?subject=Early access" class="btn-primary">Ask for early access</a>
+    <a href="{% url 'lessons:list' %}" class="btn-ghost">Back to my lessons</a>
+  </div>
+</section>
+{% endblock %}

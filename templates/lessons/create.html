@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Plan a lesson — FinEd Studio{% endblock %}
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 md:px-6 py-10 md:py-16">
+  <p class="eyebrow">New lesson</p>
+  <h1 class="font-display text-display-lg mt-2">Plan a lesson</h1>
+  <hr class="rule-accent" />
+  <p class="text-graphite-soft text-body-lg mt-4 max-w-reading">Tell us the shape of the lesson. We'll draft a curriculum-aligned plan you can edit, print, or hand to a reliever.</p>
+
+  <form method="post" class="space-y-8 mt-10 md:mt-12">
+    {% csrf_token %}
+
+    <div class="grid sm:grid-cols-2 gap-x-8 gap-y-7">
+      <label class="field">
+        <span class="label">Year level</span>
+        <select name="year_level" class="field-select">
+          {% for value, label in form.year_level.field.choices %}
+            <option value="{{ value }}" {% if form.year_level.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        {% if form.year_level.errors %}<p class="text-error text-meta mt-1">{{ form.year_level.errors.0 }}</p>{% endif %}
+      </label>
+
+      <label class="field">
+        <span class="label">Lesson length</span>
+        <select name="minutes" class="field-select">
+          {% for value, label in form.minutes.field.choices %}
+            <option value="{{ value }}" {% if form.minutes.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="field sm:col-span-2">
+        <span class="label">Curriculum strand</span>
+        <select name="strand" class="field-select">
+          <option value="">Choose a strand</option>
+          {% for s in form.strand.field.queryset %}
+            <option value="{{ s.pk }}" {% if form.strand.value|stringformat:"s" == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.code }} — {{ s.name }}</option>
+          {% endfor %}
+        </select>
+        {% if form.strand.errors %}<p class="text-error text-meta mt-1">{{ form.strand.errors.0 }}</p>{% endif %}
+      </label>
+
+      <label class="field sm:col-span-2">
+        <span class="label">Specific topic</span>
+        <input type="text" name="topic" required value="{{ form.topic.value|default:'' }}" class="field-input" placeholder="e.g. needs vs wants, compound interest, KiwiSaver basics" />
+        {% if form.topic.errors %}<p class="text-error text-meta mt-1">{{ form.topic.errors.0 }}</p>{% endif %}
+      </label>
+
+      {% if user.school_id %}
+      <label class="field sm:col-span-2">
+        <span class="label">Class (optional)</span>
+        <select name="school_class" class="field-select">
+          <option value="">No class (just for me)</option>
+          {% for c in form.school_class.field.queryset %}
+            <option value="{{ c.pk }}" {% if form.school_class.value|stringformat:"s" == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }} (Year {{ c.year_level }})</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+
+      <label class="field sm:col-span-2">
+        <span class="label">Class context (optional)</span>
+        <textarea name="class_context" rows="3" class="field-textarea" placeholder="Mixed ability, 24 students, urban — anything that helps the draft.">{{ form.class_context.value|default:'' }}</textarea>
+      </label>
+
+      <label class="field sm:col-span-2">
+        <span class="label">Prior knowledge (optional)</span>
+        <textarea name="prior_knowledge" rows="3" class="field-textarea" placeholder="Last week we touched on saving goals…">{{ form.prior_knowledge.value|default:'' }}</textarea>
+      </label>
+
+      <div class="sm:col-span-2 flex items-center gap-3 pt-2">
+        <input id="include_te_reo" type="checkbox" name="include_te_reo" {% if form.include_te_reo.value|default:True %}checked{% endif %} class="h-5 w-5 accent-oxide" />
+        <label for="include_te_reo" class="text-meta text-graphite">Include te reo Māori glossary (recommended)</label>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-rule">
+      <button type="submit" class="btn-primary w-full sm:w-auto">Draft this lesson</button>
+      <a href="{% url 'lessons:list' %}" class="btn-ghost w-full sm:w-auto">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+<div id="lesson-rows" class="mt-8">
+  {% if lessons %}
+  <div class="border-t border-rule">
+    {% for lesson in lessons %}
+      <a href="{% url 'lessons:detail' lesson.pk %}" class="block no-underline border-b border-rule px-2 py-4 md:py-5 hover:bg-paper-deep/50 transition">
+        <div class="grid grid-cols-12 gap-3 md:gap-4 items-start md:items-baseline">
+          <div class="col-span-12 md:col-span-7">
+            <p class="font-display text-lg md:text-xl text-graphite">{{ lesson.topic }}</p>
+            <p class="text-meta text-schist mt-1">{{ lesson.strand.code }} · {{ lesson.strand.name }}{% if lesson.school_class %} · {{ lesson.school_class.name }}{% endif %}</p>
+          </div>
+          <div class="col-span-3 md:col-span-2">
+            <span class="chip-mono">Y{{ lesson.year_level }}</span>
+          </div>
+          <div class="col-span-9 md:col-span-3 text-right">
+            <p class="text-meta text-schist">{{ lesson.created_at|date:"D j M" }} · {{ lesson.minutes }} min</p>
+            {% if not lesson.has_been_generated %}
+              <p class="text-meta text-oxide mt-1 font-mono uppercase tracking-widest text-[10px]">Draft</p>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  {% else %}
+    <div class="text-center py-16 md:py-20">
+      <p class="eyebrow">Nothing here yet</p>
+      <h2 class="font-display text-display-md mt-2">Your first lesson is a click away.</h2>
+      <hr class="rule-accent mx-auto" />
+      <a href="{% url 'lessons:create' %}" class="btn-primary mt-6">+ Plan a lesson</a>
+    </div>
+  {% endif %}
+</div>
