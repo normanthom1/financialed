@@ -8,7 +8,7 @@
     {% for l in lessons %}
       <li class="border-b border-rule pb-4">
         <a href="{% url 'lessons:detail' l.pk %}" class="no-underline block">
-          <p class="font-display text-lg text-graphite hover:text-oxide transition">{{ l.topic }}</p>
+          <p class="font-display text-lg text-graphite hover:text-pohutukawa transition">{{ l.topic }}</p>
         </a>
         <p class="text-meta text-schist mt-1">{{ l.teacher.email }} · {{ l.created_at|date:"j M Y" }} · {{ l.minutes }} min</p>
       </li>

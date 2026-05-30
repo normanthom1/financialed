@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F1EBE0">
-  <title>{% block title %}FinEd Studio{% endblock %}</title>
+  <meta name="theme-color" content="#F5EFE3">
+  <title>{% block title %}FinEd Studio · Pūtea Ako{% endblock %}</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Albert+Sans:wght@400;500;600;700&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com?plugins=typography,forms"></script>
   <script>
@@ -16,17 +16,18 @@
       theme: {
         extend: {
           colors: {
-            paper: '#F1EBE0',
-            'paper-deep': '#E6DFD2',
-            graphite: '#1B2024',
-            'graphite-soft': '#3A4046',
-            schist: '#5C6168',
-            rule: '#D7D2C8',
-            dust: '#EAE3D5',
-            oxide: '#B53E2E',
-            'oxide-dim': '#8C2F22',
-            survey: '#1F3B66',
-            success: '#2D4F38',
+            paper: '#F5EFE3',
+            'paper-deep': '#EBE3D2',
+            graphite: '#1F2018',
+            'graphite-soft': '#3E4138',
+            schist: '#67625A',
+            rule: '#D8D0BD',
+            dust: '#E8E0CD',
+            pohutukawa: '#B23A2E',
+            'pohutukawa-dim': '#8C2D24',
+            pounamu: '#225640',
+            'pounamu-dim': '#1A4030',
+            moana: '#1F3B66',
             error: '#A32E1F',
             'cover-0': '#ECE6D9',
             'cover-1': '#C9D2B6',
@@ -34,14 +35,15 @@
             'cover-3': '#2D4F38',
           },
           fontFamily: {
-            display: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['"Albert Sans"', 'system-ui', 'sans-serif'],
-            mono: ['Inconsolata', 'ui-monospace', 'monospace'],
+            display: ['Spectral', 'Georgia', 'serif'],
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
           },
           fontSize: {
             'display-xl': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em' }],
             'display-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.015em' }],
             'display-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em' }],
+            'te-reo': ['20px', { lineHeight: '26px' }],
             eyebrow: ['11px', { lineHeight: '14px', letterSpacing: '0.14em' }],
             body: ['16px', { lineHeight: '26px' }],
             'body-lg': ['17px', { lineHeight: '28px' }],
@@ -57,41 +59,41 @@
 
   <style type="text/tailwindcss">
     @layer base {
-      html { font-family: 'Albert Sans', system-ui, sans-serif; color: #1B2024; -webkit-text-size-adjust: 100%; }
+      html { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #1F2018; -webkit-text-size-adjust: 100%; }
       body { @apply bg-paper text-graphite text-body antialiased; }
-      h1, h2, h3, h4 { @apply font-display tracking-tight; font-feature-settings: 'ss01' on; }
-      a { @apply text-survey underline decoration-survey/40 decoration-1 underline-offset-4 hover:decoration-survey; }
+      h1, h2, h3, h4 { @apply font-display tracking-tight; }
+      a { @apply text-moana underline decoration-moana/40 decoration-1 underline-offset-4 hover:decoration-moana; }
       input, select, textarea { font-family: inherit; font-size: 16px; }
       @screen md {
         h1.text-display-lg { font-size: 40px; line-height: 48px; }
         h1.text-display-xl { font-size: 60px; line-height: 64px; }
         h2.text-display-md { font-size: 28px; line-height: 36px; }
+        p.te-reo-line { font-size: 26px; line-height: 32px; }
       }
-      ::selection { background: #B53E2E; color: #F1EBE0; }
+      ::selection { background: #B23A2E; color: #F5EFE3; }
     }
     @layer components {
-      .eyebrow { font-family: 'Inconsolata', ui-monospace, monospace; @apply text-eyebrow uppercase tracking-[0.14em] font-medium text-schist; }
-      .rule-accent { @apply h-[2px] w-10 bg-oxide border-0 my-4; }
+      .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; @apply text-eyebrow uppercase tracking-[0.14em] font-medium text-schist; }
+      .te-reo-line { @apply font-display italic text-graphite-soft text-te-reo mb-1; }
+      .rule-accent { @apply h-[2px] w-10 bg-pohutukawa border-0 my-4; }
       .card { @apply bg-paper-deep border border-rule p-5 md:p-8; }
-      .btn-primary { @apply inline-flex items-center justify-center min-h-[44px] bg-oxide text-paper px-5 py-3 font-medium tracking-tight no-underline hover:bg-oxide-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oxide rounded-none transition; }
+      .btn-primary { @apply inline-flex items-center justify-center min-h-[44px] bg-pohutukawa text-paper px-5 py-3 font-medium tracking-tight no-underline hover:bg-pohutukawa-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pohutukawa rounded-none transition; }
       .btn-ghost { @apply inline-flex items-center justify-center min-h-[44px] bg-transparent text-graphite border border-graphite/30 px-5 py-3 font-medium tracking-tight no-underline hover:border-graphite hover:bg-dust/50 rounded-none transition; }
-      .btn-pill { @apply inline-flex items-center justify-center min-h-[36px] bg-oxide text-paper px-3 py-2 text-meta font-medium no-underline hover:bg-oxide-dim rounded-full transition; }
-      .nav-link { @apply text-meta text-graphite-soft no-underline hover:text-oxide transition; }
+      .btn-pill { @apply inline-flex items-center justify-center min-h-[36px] bg-pohutukawa text-paper px-3 py-2 text-meta font-medium no-underline hover:bg-pohutukawa-dim rounded-full transition; }
+      .nav-link { @apply text-meta text-graphite-soft no-underline hover:text-pohutukawa transition; }
       .field { @apply block; }
       .field > .label { @apply eyebrow block mb-2; }
-      .field-input { @apply w-full bg-transparent border-0 border-b border-rule px-0 py-3 text-graphite placeholder:text-schist/60 focus:border-oxide focus:border-b-2 focus:ring-0 focus:outline-none transition; font-size: 16px; }
-      .field-textarea { @apply w-full bg-transparent border border-rule p-4 text-graphite placeholder:text-schist/60 focus:border-oxide focus:ring-0 focus:outline-none transition; font-size: 16px; }
-      .field-select { @apply w-full bg-transparent border-0 border-b border-rule px-0 py-3 text-graphite focus:border-oxide focus:border-b-2 focus:ring-0 focus:outline-none transition appearance-none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%235C6168' d='M0 0l5 6 5-6z'/></svg>"); background-repeat: no-repeat; background-position: right 0.25rem center; font-size: 16px; }
+      .field-input { @apply w-full bg-transparent border-0 border-b border-rule px-0 py-3 text-graphite placeholder:text-schist/60 focus:border-pohutukawa focus:border-b-2 focus:ring-0 focus:outline-none transition; font-size: 16px; }
+      .field-textarea { @apply w-full bg-transparent border border-rule p-4 text-graphite placeholder:text-schist/60 focus:border-pohutukawa focus:ring-0 focus:outline-none transition; font-size: 16px; }
+      .field-select { @apply w-full bg-transparent border-0 border-b border-rule px-0 py-3 text-graphite focus:border-pohutukawa focus:border-b-2 focus:ring-0 focus:outline-none transition appearance-none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%2367625A' d='M0 0l5 6 5-6z'/></svg>"); background-repeat: no-repeat; background-position: right 0.25rem center; font-size: 16px; }
       .chip { @apply inline-flex items-center gap-1 rounded-full bg-dust text-graphite-soft px-3 py-1 text-meta no-underline; }
       .chip-mono { @apply inline-flex items-center rounded-full bg-dust text-graphite-soft px-2.5 py-0.5 font-mono text-code no-underline; }
-      .chip-survey { @apply inline-flex items-center rounded-full bg-survey/10 text-survey px-3 py-1 text-meta no-underline; }
-      .divider { @apply h-px bg-rule w-full; }
-      .heatmap-cell { /* used only as a scoped class for the print stylesheet */ }
+      .chip-moana { @apply inline-flex items-center rounded-full bg-moana/10 text-moana px-3 py-1 text-meta no-underline; }
     }
     @layer utilities {
       [x-cloak] { display: none !important; }
       .scrollbar-thin::-webkit-scrollbar { height: 8px; }
-      .scrollbar-thin::-webkit-scrollbar-thumb { background: #D7D2C8; }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: #D8D0BD; }
       .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
     }
     @media print {
@@ -115,12 +117,9 @@
           x-data="{ navOpen: false }">
     <div class="max-w-7xl mx-auto px-4 md:px-6">
       <div class="h-14 flex items-center justify-between gap-3">
-        <a href="{% url 'home' %}" class="no-underline flex items-center gap-2 text-graphite">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" class="text-oxide w-4 h-4" aria-hidden="true">
-            <circle cx="8" cy="8" r="6.5"/><line x1="8" y1="0.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="15.5" y2="8"/>
-          </svg>
-          <span class="font-display text-xl tracking-tight">FinEd</span>
-          <span class="eyebrow hidden xs:inline">Studio</span>
+        <a href="{% url 'home' %}" class="no-underline flex items-baseline gap-2 text-graphite shrink-0">
+          <span class="font-display text-xl tracking-tight">FinEd Studio</span>
+          <span class="eyebrow text-pohutukawa hidden xs:inline">Pūtea Ako</span>
         </a>
 
         {# Desktop nav #}
@@ -138,14 +137,14 @@
               {% csrf_token %}
               <button type="submit" class="nav-link bg-transparent border-0 cursor-pointer">Sign out</button>
             </form>
-            <a href="{% url 'lessons:create' %}" class="btn-pill">+ New lesson</a>
+            <a href="{% url 'lessons:create' %}" class="btn-pill">+ Akoranga hou</a>
           {% else %}
             <a href="{% url 'account_login' %}" class="nav-link">Sign in</a>
             <a href="{% url 'account_signup' %}" class="btn-pill">Get started</a>
           {% endif %}
         </nav>
 
-        {# Mobile right side: always-visible primary CTA + hamburger #}
+        {# Mobile right side #}
         <div class="md:hidden flex items-center gap-2">
           {% if user.is_authenticated %}
             <a href="{% url 'lessons:create' %}" class="btn-pill" aria-label="Plan a new lesson">+ New</a>
@@ -153,7 +152,7 @@
             <a href="{% url 'account_signup' %}" class="btn-pill">Start</a>
           {% endif %}
           <button @click="navOpen = !navOpen" :aria-expanded="navOpen.toString()" aria-label="Menu"
-                  class="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-graphite hover:text-oxide">
+                  class="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-graphite hover:text-pohutukawa">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5" x-show="!navOpen">
               <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/>
             </svg>
@@ -164,19 +163,18 @@
         </div>
       </div>
 
-      {# Mobile dropdown tray #}
       <div x-show="navOpen" x-cloak x-transition.opacity.duration.150ms
            class="md:hidden border-t border-rule pb-3">
         <nav class="flex flex-col gap-1 pt-3">
           {% if user.is_authenticated %}
-            <a href="{% url 'lessons:list' %}" class="nav-link py-2 text-body">My lessons</a>
+            <a href="{% url 'lessons:list' %}" class="nav-link py-2 text-body">My lessons · Ngā akoranga</a>
             {% if user.is_principal %}
-              <a href="{% url 'principal:coverage' %}" class="nav-link py-2 text-body">Coverage</a>
+              <a href="{% url 'principal:coverage' %}" class="nav-link py-2 text-body">Coverage · Whakatakoto</a>
               <a href="{% url 'principal:report' %}" class="nav-link py-2 text-body">Term report</a>
             {% endif %}
             {% if user.is_principal and user.school_id %}
-              <a href="{% url 'accounts:classes' %}" class="nav-link py-2 text-body">School &amp; classes</a>
-              <a href="{% url 'accounts:invites' %}" class="nav-link py-2 text-body">Invite teachers</a>
+              <a href="{% url 'accounts:classes' %}" class="nav-link py-2 text-body">School &amp; classes · Akomanga</a>
+              <a href="{% url 'accounts:invites' %}" class="nav-link py-2 text-body">Invite teachers · Tono kaiako</a>
             {% endif %}
             <p class="text-meta text-schist pt-2">{{ user.email }}</p>
             <form method="post" action="{% url 'account_logout' %}">
@@ -195,7 +193,7 @@
   {% if messages %}
     <div class="max-w-7xl mx-auto px-4 md:px-6 mt-3 w-full no-print">
       {% for message in messages %}
-        <div class="border-l-2 border-oxide bg-paper-deep px-4 py-2 mb-2 text-meta">{{ message }}</div>
+        <div class="border-l-2 border-pohutukawa bg-paper-deep px-4 py-2 mb-2 text-meta">{{ message }}</div>
       {% endfor %}
     </div>
   {% endif %}
@@ -204,12 +202,12 @@
 
   <footer class="border-t border-rule bg-paper no-print">
     <div class="max-w-7xl mx-auto px-4 md:px-6 py-6 text-meta text-schist flex items-center justify-between flex-wrap gap-2">
-      <span class="flex items-center gap-2">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" class="text-oxide w-3 h-3" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.5"/><line x1="8" y1="0.5" x2="8" y2="15.5"/><line x1="0.5" y1="8" x2="15.5" y2="8"/>
-        </svg>
-        FinEd Studio · preview build
+      <span class="flex items-baseline gap-2">
+        <span class="font-display text-graphite">FinEd Studio</span>
+        <span class="eyebrow text-pohutukawa">Pūtea Ako</span>
+        <span class="hidden sm:inline">· preview build</span>
       </span>
+      <span class="italic">He mea waihanga ki Aotearoa · Made in NZ</span>
       <span class="font-mono">{% now "Y" %}</span>
     </div>
   </footer>

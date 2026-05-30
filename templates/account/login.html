@@ -2,8 +2,8 @@
 {% block title %}Sign in — FinEd Studio{% endblock %}
 {% block content %}
 <section class="max-w-md mx-auto px-4 md:px-6 py-10 md:py-20">
-  <p class="eyebrow">Welcome back</p>
-  <h1 class="font-display text-display-lg mt-2">Sign in</h1>
+  <p class="te-reo-line">Tomokia anō</p>
+  <h1 class="font-display text-display-lg">Sign in</h1>
   <hr class="rule-accent" />
 
   <form method="post" action="{% url 'account_login' %}" class="space-y-7 mt-8">
@@ -26,7 +26,7 @@
 
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
       <button type="submit" class="btn-primary w-full sm:w-auto">Sign in</button>
-      <a href="{% url 'account_signup' %}" class="text-meta text-graphite-soft no-underline hover:text-oxide">Create an account →</a>
+      <a href="{% url 'account_signup' %}" class="text-meta text-graphite-soft no-underline hover:text-pohutukawa">Create an account →</a>
     </div>
   </form>
 </section>

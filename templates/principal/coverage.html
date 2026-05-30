@@ -4,8 +4,9 @@
 <section class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12" x-data="{ panelOpen: false }">
   <div class="flex items-end justify-between flex-wrap gap-4">
     <div>
-      <p class="eyebrow">{{ school.name }} · coverage</p>
-      <h1 class="font-display text-display-lg mt-2">Financial education coverage</h1>
+      <p class="eyebrow">{{ school.name }}</p>
+      <p class="te-reo-line mt-1">Whakatakoto</p>
+      <h1 class="font-display text-display-lg">Coverage</h1>
       <hr class="rule-accent" />
       <p class="text-graphite-soft text-meta mt-3 max-w-reading">{{ pct_covered }}% of objectives have at least one lesson covering them ({{ objectives_uncovered }} not yet touched of {{ objectives_total }}).</p>
     </div>
@@ -37,7 +38,7 @@
             <th scope="col" class="bg-paper p-3 text-left eyebrow border-b border-r border-rule sticky left-0 z-20 min-w-[14rem] max-w-[14rem] md:min-w-[18rem] md:max-w-[20rem]">Objective</th>
             {% for col in columns %}
               <th scope="col" class="bg-paper p-3 eyebrow text-center border-b border-r border-rule whitespace-nowrap min-w-[5rem]">
-                {% if axis == 'class' %}{{ col.name }}<br><span class="text-schist font-normal normal-case tracking-normal">Y{{ col.year_level }}</span>{% else %}Y{{ col }}{% endif %}
+                {% if axis == 'class' %}{{ col.name }}<br><span class="text-schist font-normal normal-case tracking-normal">Y{{ col.display_years }}</span>{% else %}Y{{ col }}{% endif %}
               </th>
             {% endfor %}
           </tr>
@@ -64,8 +65,8 @@
                           @click="panelOpen = true"
                           aria-label="{{ row.objective.code }}: {{ cell.n }} lessons"
                           class="w-full aspect-square min-h-[44px] flex items-center justify-center transition relative
-                                 hover:outline hover:outline-2 hover:-outline-offset-2 hover:outline-oxide
-                                 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-oxide
+                                 hover:outline hover:outline-2 hover:-outline-offset-2 hover:outline-pohutukawa
+                                 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-pohutukawa
                                  {% if cell.bucket == 0 %}bg-cover-0 text-schist{% elif cell.bucket == 1 %}bg-cover-1 text-graphite{% elif cell.bucket == 2 %}bg-cover-2 text-graphite{% else %}bg-cover-3 text-paper{% endif %}">
                     <span class="font-mono text-base">{{ cell.n }}</span>
                   </button>
@@ -102,7 +103,7 @@
          role="dialog" aria-modal="true">
     <div class="px-5 md:px-6 py-4 md:py-5 border-b border-rule flex items-center justify-between sticky top-0 bg-paper z-10">
       <p class="eyebrow">Cell detail</p>
-      <button @click="panelOpen = false" aria-label="Close" class="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-schist hover:text-oxide">
+      <button @click="panelOpen = false" aria-label="Close" class="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-schist hover:text-pohutukawa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>

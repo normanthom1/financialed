@@ -3,9 +3,10 @@
 {% block content %}
 <section class="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-16">
   <p class="eyebrow">{{ school.name }}</p>
-  <h1 class="font-display text-display-lg mt-2">Classes</h1>
+  <p class="te-reo-line mt-1">Akomanga</p>
+  <h1 class="font-display text-display-lg">Classes</h1>
   <hr class="rule-accent" />
-  <p class="text-graphite-soft mt-4 max-w-reading">Add the classes in your school so teachers can tag lessons and the coverage heatmap has columns to fill.</p>
+  <p class="text-graphite-soft mt-4 max-w-reading">Add the classes in your school so teachers can tag lessons and the coverage heatmap has columns to fill. A composite class (e.g. Y5/6) can hold more than one year level.</p>
 
   <div class="grid md:grid-cols-2 gap-5 md:gap-8 mt-10 md:mt-12">
     <div class="card">
@@ -16,12 +17,27 @@
         {% csrf_token %}
         <label class="field">
           <span class="label">Class name</span>
-          <input type="text" name="name" required class="field-input" placeholder="Room 12" />
+          <input type="text" name="name" required class="field-input" placeholder="Room 12" value="{{ add_form.name.value|default:'' }}" />
+          {% if add_form.name.errors %}<p class="text-error text-meta mt-1">{{ add_form.name.errors.0 }}</p>{% endif %}
         </label>
-        <label class="field">
-          <span class="label">Year level</span>
-          <input type="number" name="year_level" required min="1" max="10" class="field-input" />
-        </label>
+
+        <fieldset class="field">
+          <legend class="label">Year levels</legend>
+          <p class="text-meta text-schist mt-1 mb-2">Tap each year this class covers. A Y5/6 composite room would have both selected.</p>
+          <div class="flex flex-wrap gap-2 mt-2">
+            {% for value, label in add_form.year_levels.field.choices %}
+              <label class="cursor-pointer select-none">
+                <input type="checkbox" name="year_levels" value="{{ value }}" {% if value|stringformat:"s" in add_form.year_levels.value|default_if_none:'' %}checked{% endif %} class="peer sr-only" />
+                <span class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 py-2 font-mono text-meta border border-rule bg-paper text-graphite-soft transition
+                             peer-checked:bg-graphite peer-checked:text-paper peer-checked:border-graphite
+                             peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pohutukawa
+                             hover:border-graphite">Y{{ value }}</span>
+              </label>
+            {% endfor %}
+          </div>
+          {% if add_form.year_levels.errors %}<p class="text-error text-meta mt-2">{{ add_form.year_levels.errors.0 }}</p>{% endif %}
+        </fieldset>
+
         <button type="submit" class="btn-primary w-full sm:w-auto">Add class</button>
       </form>
     </div>
@@ -30,7 +46,7 @@
       <p class="eyebrow">Or upload a CSV</p>
       <h2 class="font-display text-display-md mt-2">Bulk import</h2>
       <hr class="rule-accent" />
-      <p class="text-meta text-schist mt-4">CSV with two columns: <code class="font-mono">class_name,year_level</code>.</p>
+      <p class="text-meta text-schist mt-4">CSV with two columns: <code class="font-mono">class_name,year_levels</code>. Year levels accept <code class="font-mono">5</code>, <code class="font-mono">5/6</code>, or <code class="font-mono">5-7</code>.</p>
       <form method="post" enctype="multipart/form-data" class="space-y-5 mt-6">
         {% csrf_token %}
         <input type="hidden" name="csv_upload" value="1" />
@@ -43,14 +59,14 @@
   <div class="mt-14 md:mt-16">
     <div class="flex items-center justify-between flex-wrap gap-2">
       <p class="eyebrow">Current classes ({{ classes|length }})</p>
-      {% if user.is_principal %}<a href="{% url 'accounts:invites' %}" class="text-meta no-underline text-oxide hover:text-oxide-dim">Invite teachers →</a>{% endif %}
+      {% if user.is_principal %}<a href="{% url 'accounts:invites' %}" class="text-meta no-underline text-pohutukawa hover:text-pohutukawa-dim">Invite teachers →</a>{% endif %}
     </div>
     {% if classes %}
       <div class="mt-4 border-t border-rule">
         {% for c in classes %}
           <div class="border-b border-rule py-4 flex items-center justify-between gap-3">
             <p class="font-display text-lg">{{ c.name }}</p>
-            <p class="font-mono text-code text-schist">Year {{ c.year_level }}</p>
+            <p class="font-mono text-code text-schist">Year {{ c.display_years }}</p>
           </div>
         {% endfor %}
       </div>

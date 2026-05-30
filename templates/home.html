@@ -73,20 +73,20 @@
         <hr class="rule-accent" />
         <ul class="mt-4 divide-y divide-rule">
           <li>
-            <a href="{% url 'lessons:create' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-oxide transition">
+            <a href="{% url 'lessons:create' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-pohutukawa transition">
               <span class="font-display text-lg">Plan a lesson</span>
               <span class="font-mono text-meta text-schist">{{ lesson_count }} drafted</span>
             </a>
           </li>
           <li>
-            <a href="{% url 'lessons:list' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-oxide transition">
+            <a href="{% url 'lessons:list' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-pohutukawa transition">
               <span class="font-display text-lg">My lessons</span>
               <span class="font-mono text-meta text-schist">→</span>
             </a>
           </li>
           {% if not user.school_id %}
           <li>
-            <a href="{% url 'accounts:setup' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-oxide transition">
+            <a href="{% url 'accounts:setup' %}" class="no-underline flex items-center justify-between gap-3 py-3 hover:text-pohutukawa transition">
               <span class="font-display text-lg">Set up your school</span>
               <span class="chip-survey">recommended</span>
             </a>

@@ -43,11 +43,11 @@ def classes_manage(request: HttpRequest) -> HttpResponse:
             csv_form = ClassCSVForm(request.POST, request.FILES)
             if csv_form.is_valid():
                 created = 0
-                for name, year in csv_form.parse():
+                for name, years in csv_form.parse():
                     _, was_new = SchoolClass.objects.get_or_create(
                         school=request.user.school,
                         name=name,
-                        defaults={"year_level": year},
+                        defaults={"year_levels": years},
                     )
                     if was_new:
                         created += 1
@@ -56,9 +56,7 @@ def classes_manage(request: HttpRequest) -> HttpResponse:
         else:
             add_form = ClassQuickAddForm(request.POST)
             if add_form.is_valid():
-                cls = add_form.save(commit=False)
-                cls.school = request.user.school
-                cls.save()
+                cls = add_form.save(school=request.user.school)
                 messages.success(request, f"Added {cls}.")
                 return redirect("accounts:classes")
 

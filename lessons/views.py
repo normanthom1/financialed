@@ -16,6 +16,7 @@ from .forms import LessonCreateForm
 from .models import Lesson
 from .services.groq_generator import generate_lesson
 from .services.types import LessonRequest
+from .topics import TOPICS_BY_YEAR
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +86,11 @@ def lesson_create(request: HttpRequest) -> HttpResponse:
             return redirect("lessons:generate", pk=lesson.pk)
     else:
         form = LessonCreateForm(user=request.user)
-    return render(request, "lessons/create.html", {"form": form})
+    return render(
+        request,
+        "lessons/create.html",
+        {"form": form, "topics_by_year": TOPICS_BY_YEAR},
+    )
 
 
 @login_required

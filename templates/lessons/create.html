@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Plan a lesson — FinEd Studio{% endblock %}
 {% block content %}
-<section class="max-w-3xl mx-auto px-4 md:px-6 py-10 md:py-16">
-  <p class="eyebrow">New lesson</p>
-  <h1 class="font-display text-display-lg mt-2">Plan a lesson</h1>
+{{ topics_by_year|json_script:"topics-data" }}
+<section class="max-w-3xl mx-auto px-4 md:px-6 py-10 md:py-16"
+         x-data="lessonForm()" x-init="init()">
+  <p class="te-reo-line">Akoranga hou</p>
+  <h1 class="font-display text-display-lg">Plan a lesson</h1>
   <hr class="rule-accent" />
   <p class="text-graphite-soft text-body-lg mt-4 max-w-reading">Tell us the shape of the lesson. We'll draft a curriculum-aligned plan you can edit, print, or hand to a reliever.</p>
 
@@ -13,7 +15,7 @@
     <div class="grid sm:grid-cols-2 gap-x-8 gap-y-7">
       <label class="field">
         <span class="label">Year level</span>
-        <select name="year_level" class="field-select">
+        <select name="year_level" class="field-select" x-model.number="year" @change="topic = ''">
           {% for value, label in form.year_level.field.choices %}
             <option value="{{ value }}" {% if form.year_level.value|stringformat:"s" == value|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
           {% endfor %}
@@ -41,11 +43,31 @@
         {% if form.strand.errors %}<p class="text-error text-meta mt-1">{{ form.strand.errors.0 }}</p>{% endif %}
       </label>
 
-      <label class="field sm:col-span-2">
-        <span class="label">Specific topic</span>
-        <input type="text" name="topic" required value="{{ form.topic.value|default:'' }}" class="field-input" placeholder="e.g. needs vs wants, compound interest, KiwiSaver basics" />
-        {% if form.topic.errors %}<p class="text-error text-meta mt-1">{{ form.topic.errors.0 }}</p>{% endif %}
-      </label>
+      <div class="field sm:col-span-2">
+        <label class="block">
+          <span class="label">Specific topic</span>
+          <input type="text" name="topic" required x-model="topic" class="field-input" placeholder="Type your own, or pick a suggestion below" />
+          {% if form.topic.errors %}<p class="text-error text-meta mt-1">{{ form.topic.errors.0 }}</p>{% endif %}
+        </label>
+
+        {# Topic suggestion pills — year-aware, populate the input on click #}
+        <div class="mt-4">
+          <p class="eyebrow flex items-center gap-2">
+            <span>Suggestions for Year</span>
+            <span class="font-mono lowercase tracking-normal text-graphite" x-text="year"></span>
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <template x-for="t in suggestions" :key="t">
+              <button type="button" @click="topic = t"
+                      :class="topic === t ? 'bg-graphite text-paper border-graphite' : 'bg-paper text-graphite-soft border-rule hover:border-graphite hover:text-graphite'"
+                      class="inline-flex items-center min-h-[36px] px-3 py-1.5 text-meta border transition rounded-full">
+                <span x-text="t"></span>
+              </button>
+            </template>
+            <p x-show="suggestions.length === 0" class="text-meta text-schist italic">No suggestions configured for this year — type your own.</p>
+          </div>
+        </div>
+      </div>
 
       {% if user.school_id %}
       <label class="field sm:col-span-2">
@@ -53,7 +75,7 @@
         <select name="school_class" class="field-select">
           <option value="">No class (just for me)</option>
           {% for c in form.school_class.field.queryset %}
-            <option value="{{ c.pk }}" {% if form.school_class.value|stringformat:"s" == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }} (Year {{ c.year_level }})</option>
+            <option value="{{ c.pk }}" {% if form.school_class.value|stringformat:"s" == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }} (Year {{ c.display_years }})</option>
           {% endfor %}
         </select>
       </label>
@@ -70,7 +92,7 @@
       </label>
 
       <div class="sm:col-span-2 flex items-center gap-3 pt-2">
-        <input id="include_te_reo" type="checkbox" name="include_te_reo" {% if form.include_te_reo.value|default:True %}checked{% endif %} class="h-5 w-5 accent-oxide" />
+        <input id="include_te_reo" type="checkbox" name="include_te_reo" {% if form.include_te_reo.value|default:True %}checked{% endif %} class="h-5 w-5 accent-pohutukawa" />
         <label for="include_te_reo" class="text-meta text-graphite">Include te reo Māori glossary (recommended)</label>
       </div>
     </div>
@@ -81,4 +103,22 @@
     </div>
   </form>
 </section>
+
+<script>
+  function lessonForm() {
+    return {
+      topicsByYear: JSON.parse(document.getElementById('topics-data').textContent || '{}'),
+      year: parseInt(document.querySelector('select[name="year_level"]')?.value || '1', 10) || 1,
+      topic: '{{ form.topic.value|default:""|escapejs }}',
+      init() {
+        // initial year derived from the select on mount
+        const sel = document.querySelector('select[name="year_level"]');
+        if (sel) this.year = parseInt(sel.value, 10) || 1;
+      },
+      get suggestions() {
+        return this.topicsByYear[this.year] || [];
+      },
+    };
+  }
+</script>
 {% endblock %}

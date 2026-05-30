@@ -94,9 +94,10 @@ class Command(BaseCommand):
             teachers.append(t)
 
         classes = []
-        for name, year in [("Room 4", 4), ("Room 7", 7), ("Room 10", 10)]:
+        # Includes a composite Y5/6 room to demonstrate multi-year support.
+        for name, years in [("Room 4", [4]), ("Room 5/6", [5, 6]), ("Room 10", [10])]:
             c, _ = SchoolClass.objects.get_or_create(
-                school=school, name=name, defaults={"year_level": year}
+                school=school, name=name, defaults={"year_levels": years}
             )
             classes.append(c)
 
@@ -123,11 +124,11 @@ class Command(BaseCommand):
             {
                 "teacher": teachers[1],
                 "school_class": classes[1],
-                "year_level": 7,
+                "year_level": 6,
                 "strand_code": "FE.MGT",
                 "topic": "Spotting online scams",
                 "minutes": 45,
-                "obj_codes": ["FE.MGT.7.4"],
+                "obj_codes": ["FE.MGT.6.1"],
             },
             {
                 "teacher": teachers[1],

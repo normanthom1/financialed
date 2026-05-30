@@ -1,255 +1,257 @@
-# FinEd Studio — Design System (Field Survey)
+# FinEd Studio — Design System (Aotearoa Modern)
 
-> A precision-instrument aesthetic. The product helps two very different
-> people on the same data — a tired teacher planning on a phone between
-> classes, and a principal preparing for ERO with a laptop and a cup of
-> tea. Both should feel like they're holding a careful tool, not opening
-> another SaaS dashboard.
+> Distinctly Aotearoa New Zealand. Not through koru, kiwi or fern — those
+> are clichés that signal "NZ" the way a beret signals "France." Instead,
+> through the register that NZ public design actually uses: bilingual te
+> reo + English labels, an earth-toned palette named after NZ flora and
+> rock, and a quiet typographic confidence borrowed from the Ministry of
+> Education, NIWA, Te Papa, NZ Post and the Department of Conservation.
 >
-> Inspirations: NZ Department of Conservation track signage, NIWA climate
-> reports, USGS topographic legends, surveyor's notebooks, Edward Tufte.
-> The heatmap is a precipitation chart, not a traffic light.
+> The product remains a calm tool for tired teachers and conscientious
+> principals. Aotearoa Modern adds: bilingual headings as the signature
+> typographic device, a palette pulled from kauri timber, pohutukawa
+> flower, harakeke leaf, manuka honey and pounamu stone, and a small
+> handful of te reo terms in the UI where they naturally belong.
 
-## Aesthetic direction
+## Position vs. the previous direction
 
-- **Vibe**: field notebook, drafting table, instrument readout.
-- **Hero element**: the coverage heatmap. Single hue scale (bone → forest)
-  so it reads as *growth* not *alarm*.
-- **Anti-patterns** (banned without permission):
-  - SaaS purple, gradients, glowing CTAs, glassmorphism
-  - Koru, kiwi, jandals, fern fronds — any cliché NZ ornament
-  - Drop shadows on cards (use hairline rules and paper tone shift)
-  - Traffic-light heatmap palettes (red/amber/green)
-  - Inter, Roboto, system-ui, Helvetica
-  - Hamburger-only mobile nav with a hidden brand (brand stays visible)
+The earlier **Field Survey** direction (NIWA report / surveyor's notebook)
+established the underlying voice. **Aotearoa Modern** is its more
+forthrightly-NZ sibling — same restraint, same single-accent discipline,
+same heatmap-as-data-typography. What changes:
 
-## Mobile-first principle
+| | Field Survey | Aotearoa Modern |
+|---|---|---|
+| Heading pattern | English H1 + oxide rule | Te reo eyebrow + English H1 + pōhutukawa rule |
+| Primary accent | `oxide` (red, abstract) | `pohutukawa` (same hex, named) |
+| Success color | `success` (mossy) | `pounamu` (greenstone) |
+| Palette names | Generic (graphite, schist, rule) | NZ-flora named where natural |
+| Brand wordmark | "FinEd · Studio" | "FinEd Studio · Pūtea Ako" |
+| Tone | Reserved cataloguer | Reserved cataloguer who works at MoE |
 
-Every page is designed first at **390 × 844** (iPhone) and grows up. Common
-patterns:
-- Touch targets ≥ 44 px on every interactive element.
-- Form text inputs are ≥ 16 px so iOS Safari doesn't zoom on focus.
-- The heatmap scrolls horizontally with a sticky first column — never
-  wrapped, never crushed.
-- Primary action stays visible above the fold; secondary actions move below.
-- Navigation collapses into an Alpine-toggled tray on `< sm`; brand mark
-  and "New lesson" CTA remain visible.
+## Aesthetic anti-patterns (banned without explicit permission)
+
+- Koru, fern fronds, jandals, sheep, kiwi the bird — any one-tap NZ
+  cliché
+- Tā moko, kowhaiwhai, tukutuku patterns — culturally significant
+  visual forms that require iwi consultation to use
+- "Translate to Māori" toggles — bilingual is the design, not a feature
+- Generic AI-SaaS visuals: gradients, glassmorphism, purple, drop
+  shadows
+- Inter, Roboto, system-ui as display fonts
 
 ---
 
 ## Palette
 
-A single warm ink, a chalky bone paper, and exactly one signal — oxide
-red, used like a hand-stamp. The heatmap has its own ordered scale.
+Earth and shoreline. Named where the name carries meaning, abstract
+elsewhere. WCAG AA contrast verified for text on each background.
 
-| Token | Hex | Use |
-|---|---|---|
-| `paper` | `#F1EBE0` | Background. Chalky limestone, not coffee-cream. |
-| `paper-deep` | `#E6DFD2` | Card background where contrast is wanted. |
-| `graphite` | `#1B2024` | Body text. Cool near-black, like 4B pencil. |
-| `graphite-soft` | `#3A4046` | Secondary text. |
-| `schist` | `#5C6168` | Metadata, eyebrows, dividers. |
-| `rule` | `#D7D2C8` | Hairline borders (1px). |
-| `dust` | `#EAE3D5` | Subtle fill / quiet emphasis. |
-| `oxide` | `#B53E2E` | THE accent. Primary button, title rule, focus ring, register mark. |
-| `oxide-dim` | `#8C2F22` | Hover for the accent. |
-| `survey` | `#1F3B66` | Hyperlinks ONLY (and "in progress" pills). Used very sparingly so links retain meaning. |
-| `success` | `#2D4F38` | Coverage "well-covered" goal state. |
-| `error` | `#A32E1F` | Form errors only. |
-
-### Heatmap scale — single hue, ordered
-
-| State | Token | Hex | Meaning |
+| Token | Hex | Reference | Use |
 |---|---|---|---|
-| 0 — not yet | `cover-0` | `#ECE6D9` | Bone paper. "Not yet", neutral. |
-| 1 — touched | `cover-1` | `#C9D2B6` | Sage. |
-| 2 — twice | `cover-2` | `#809C6A` | Moss. |
-| 3+ — goal | `cover-3` | `#2D4F38` | Forest. Text flips to `paper`. |
+| `paper` | `#F5EFE3` | Tī kōuka cream | Page background — chalky, slightly warmer than the previous bone |
+| `paper-deep` | `#EBE3D2` | Kauri pale | Card background |
+| `graphite` | `#1F2018` | Kauri ink | Body text — warmer than pure carbon, like aged kauri end-grain |
+| `graphite-soft` | `#3E4138` | Harakeke shade | Secondary text |
+| `schist` | `#67625A` | Rimu weathered | Metadata, eyebrows, dividers |
+| `rule` | `#D8D0BD` | Whetu | Hairline borders |
+| `dust` | `#E8E0CD` | Mānuka | Quiet fill |
+| `pohutukawa` | `#B23A2E` | Pōhutukawa flower | **The accent.** Title rule, primary CTA, focus ring. |
+| `pohutukawa-dim` | `#8C2D24` | — | Hover for `pohutukawa` |
+| `pounamu` | `#225640` | Pounamu / greenstone | Success states, heatmap "well-covered" cell, the coverage progress bar fill |
+| `moana` | `#1F3B66` | Moana / Tasman Sea | Hyperlinks only |
+| `error` | `#A32E1F` | — | Form errors |
 
-WCAG AA contrast: `graphite` on `cover-0`, `cover-1`, `cover-2` passes;
-`paper` on `cover-3` passes. Verified.
+### Heatmap scale — single hue, growth direction (unchanged)
+
+| Bucket | Token | Hex | Meaning |
+|---|---|---|---|
+| 0 | `cover-0` | `#ECE6D9` | Paper — not yet touched |
+| 1 | `cover-1` | `#C9D2B6` | Sage — touched once |
+| 2 | `cover-2` | `#809C6A` | Moss |
+| 3+ | `cover-3` | `#2D4F38` | Forest — goal |
+
+Cell text on `cover-3` flips to `paper`. Verified WCAG AA on all states.
 
 ---
 
 ## Typography
 
+Two pairings, both with first-class macron support (ā ē ī ō ū) and
+te reo glyph coverage verified.
+
 | Role | Family | Weights | Why |
 |---|---|---|---|
-| Display | **Newsreader** (opsz variable) | 500, 600 | Optical-axis serif designed by Production Type for reading. Scholarly without being Playfair-stale. Macron support confirmed. |
-| UI / body | **Albert Sans** | 400, 500, 600, 700 | Wide geometric grotesk by Inter UI authors, broader and less startup-default than Inter. Distinctive at all sizes. |
-| Mono / codes / labels | **Inconsolata** | 400, 500 | Hint of drafting-machine feel. Used for objective codes, metadata, and the printed-form labels. |
+| Display | **Spectral** | 500 italic, 600 | Designed by Production Type for multilingual reading; warm, scholarly, handles macrons beautifully. Italic 500 carries the te reo eyebrow; 600 carries the English H1. |
+| UI / body | **IBM Plex Sans** | 400, 500, 600 | The closest free-to-use match to the public-design register NZ government services use; mechanical but warm; excellent macron coverage. |
+| Mono / codes / eyebrow | **IBM Plex Mono** | 400, 500 | Pairs with Plex Sans family; for objective codes (`FE.MGT.4.2`), metadata, and the small-caps eyebrow label. |
 
 ### Scale (mobile → desktop)
 
 | Token | Mobile | Desktop | Family / weight |
 |---|---|---|---|
-| `display-xl` | 40 / 44 | 60 / 64 | Newsreader 600 |
-| `display-lg` | 30 / 36 | 40 / 48 | Newsreader 600 |
-| `display-md` | 22 / 28 | 28 / 36 | Newsreader 600 |
-| `eyebrow` | 11 / 14, +0.14em tracking, uppercase | same | Inconsolata 500 (mono!) |
-| `body` | 16 / 26 | 16 / 26 | Albert Sans 400 |
-| `body-lg` | 17 / 28 | 18 / 30 | Albert Sans 400 |
-| `meta` | 13 / 18 | 13 / 18 | Albert Sans 500 |
-| `code` | 13 / 18 | 13 / 18 | Inconsolata 500 |
+| `display-xl` | 40 / 44 | 60 / 64 | Spectral 600 |
+| `display-lg` | 30 / 36 | 40 / 48 | Spectral 600 |
+| `display-md` | 22 / 28 | 28 / 36 | Spectral 600 |
+| `te-reo` | 20 / 26 italic | 26 / 32 italic | Spectral 500 italic — the bilingual eyebrow above each major H1 |
+| `eyebrow` | 11 / 14 +0.14em | same | Plex Mono 500 uppercase |
+| `body` | 16 / 26 | 16 / 26 | Plex Sans 400 |
+| `body-lg` | 17 / 28 | 18 / 30 | Plex Sans 400 |
+| `meta` | 13 / 18 | 13 / 18 | Plex Sans 500 |
+| `code` | 13 / 18 | 13 / 18 | Plex Mono 500 |
 
-**Signature detail — every H1 carries a 2 px oxide rule beneath it**
-(`heading-rule`). This is the one decorative element the whole product
-shares. Used nowhere else.
+### THE signature: bilingual heading pattern
 
-**Eyebrow is mono**, not sans, because in a field-survey aesthetic
-small-caps tracked monospace labels reads as "instrument readout."
-This is one of the biggest cues separating us from the previous
-editorial direction.
+Every major page header pairs te reo above the English title, separated
+by a thin `pohutukawa` rule. The te reo line is Spectral 500 italic; the
+English line is Spectral 600 regular. The rule sits between them.
+
+```html
+<header class="bilingual-heading">
+  <p class="text-te-reo italic font-display text-graphite-soft">Akomanga</p>
+  <h1 class="font-display text-display-lg">Classes</h1>
+  <hr class="rule-accent" />
+</header>
+```
+
+Visual rhythm:
+```
+  Akomanga                   ← te reo, italic, soft
+  Classes                    ← English, full weight
+  ─────                      ← pōhutukawa rule
+```
+
+This pattern is the entire identity. Apply it on every page H1 where the
+te reo translation is established and accurate. Skip it where the
+translation would be forced (purely transactional pages like "Sign out?").
 
 ---
 
-## Spacing
+## Te Reo Māori in the UI
 
-8 px base, with section rhythms at **20 / 40 / 80** — slightly tighter
-than the previous direction so mobile feels considered, not generous-to-
-the-point-of-empty.
+Used confidently for terms that are already standard in NZ Ministry of
+Education material. Always pair with English when introducing — don't
+make a user guess. After the pairing, the te reo term can appear alone
+in tight nav contexts.
 
-- Card internal padding: 20 px mobile, 32 px desktop.
-- Section gap: 32 px mobile, 56 px desktop.
-- Reading max-width: **68ch** for long content (lesson plan).
-- Dashboard max-width: 1280 px.
+| Te reo | English | Where used |
+|---|---|---|
+| Akoranga | Lesson | "Ngā akoranga" in lists, "Akoranga hou" for new lesson |
+| Akomanga | Classroom / class | Classes management page |
+| Kura | School | School setup |
+| Kaiako | Teacher | Where teacher attribution is shown |
+| Tauira | Student / learner | If/when student-facing UI lands |
+| Pūtea | Money / funds | Brand tagline "Pūtea Ako" |
+| Wāhanga | Strand / section | Curriculum strands |
+| Whakatakoto | Coverage / laying down | Principal coverage page |
+| Tono | Invitation | Invites page |
+| Kia ora | Hello / welcome | Dashboard greeting |
+| Ngā mihi | Thanks | Footers, paywall page |
+
+**Brand tagline**: `FinEd Studio · Pūtea Ako` — "Pūtea Ako" (literally
+"learning funds" / "money learning") names the product space without
+appropriation. Used in the header brand and on print outputs.
+
+---
+
+## Spacing & layout
+
+Inherited from Field Survey: 8 px base, 20 / 40 / 80 section rhythm,
+72ch reading width, 1280 px dashboard width. Card padding scales
+`p-5 md:p-8`. No changes.
 
 ---
 
 ## Components
 
-### Logo / brand mark
+### Brand wordmark (in header)
 
-A 16 × 16 SVG register mark ⊕ sits to the left of "FinEd". The mark is
-`stroke: oxide`. Reads as: "this is precise instrumentation."
+Two lines stacked on mobile, single line with separator on `md+`:
 
 ```html
-<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" class="text-oxide w-4 h-4">
-  <circle cx="8" cy="8" r="6.5"/>
-  <line x1="8" y1="0" x2="8" y2="16"/>
-  <line x1="0" y1="8" x2="16" y2="8"/>
-</svg>
+<a href="/" class="no-underline flex flex-col xs:flex-row xs:items-baseline gap-x-2">
+  <span class="font-display text-xl tracking-tight text-graphite">FinEd Studio</span>
+  <span class="eyebrow text-pohutukawa">Pūtea Ako</span>
+</a>
 ```
 
-### Buttons
+### Buttons (unchanged)
 
-Two only. Min height 44 px for touch.
+`.btn-primary` filled `pohutukawa`, `.btn-ghost` outlined `graphite`. Min
+height 44 px. Square corners.
 
-- `.btn-primary` — filled oxide, paper text, square corners, 14 px y / 22 px x padding, `font-medium tracking-tight`. Focus ring oxide.
-- `.btn-ghost` — transparent, graphite text, 1 px graphite/30 border. Hover bumps border to full graphite.
+### Form fields (unchanged)
 
-No tertiary button. Where a third action is needed, use a text link in `survey`.
+Bottom-rule editorial style, `pohutukawa` focus border, 16 px min font
+size for iOS.
 
-### Cards
-
-`.card` — paper-deep fill, 1 px rule border, square corners, no shadows.
-Internal padding scales: `p-5 md:p-8`. Cards stack vertically on mobile
-with a 16 px gap; switch to grid on `md:`.
-
-### Form fields — bottom-rule editorial style (kept)
-
-The signature field interaction is preserved from v1:
-- Single-line inputs use bottom border only (1 px `rule`).
-- On focus the border becomes 2 px `oxide`.
-- **Inputs are min 16 px font-size** (prevents iOS Safari zoom).
-- Textareas get full hairline border on all sides.
-
-### Eyebrow
+### Bilingual heading
 
 ```css
-.eyebrow {
-  font-family: 'Inconsolata', ui-monospace, monospace;
+.bilingual-heading > p:first-child {
+  font-family: 'Spectral', Georgia, serif;
   font-weight: 500;
-  font-size: 11px;
-  line-height: 14px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--schist);
+  font-style: italic;
+  color: var(--graphite-soft);
+  margin-bottom: 0.25rem;
+}
+.bilingual-heading > hr.rule-accent {
+  margin-top: 1rem;
 }
 ```
 
-### Heatmap
+### Eyebrow (unchanged)
 
-The product's signature surface. Data-as-typography.
+Plex Mono 500, uppercase, +0.14em tracking, color `schist`.
 
-- Cells are square (`aspect-square`), 1 px `rule` between cells.
-- Number inside in **Inconsolata mono**, centered.
-- Mobile pattern: **horizontal scroll** with `position: sticky; left: 0;
-  z-index: 10` on the objective column so it stays anchored. A subtle
-  "← scroll →" hint shows on small viewports.
-- Hover on desktop: 1 px inset oxide ring.
-- Click: opens the side panel (drawer right on `md+`, bottom sheet on
-  mobile).
+### Footer attribution
 
-### Side panel / bottom sheet
+A small bilingual line in the footer reading:
 
-Alpine-controlled. On `md+` it's a 420 px right drawer with slide-in
-animation. On `< md` it's a bottom sheet covering the lower 80% of the
-viewport, slide-up animation. Both dismiss on `Esc` and on outside-click.
-
-### Navigation (mobile)
-
-The header stays a single 56 px bar. On `< sm`:
-- Left: ⊕ FinEd mark
-- Right: "New" pill button (always visible) + hamburger toggling a tray
-  that drops below the bar with the rest of the nav links.
-
-The "always-visible CTA" rule means a teacher mid-class can always plan
-a lesson in one tap.
-
-### Print stylesheet
-
-Browser print-to-PDF is still v1's PDF export. Print is a first-class
-layout:
-
-```css
-@media print {
-  :root { --paper: white; --paper-deep: white; }
-  body { background: white !important; font-size: 11pt; line-height: 1.5; color: #000; }
-  .no-print, nav, header.site, .actions, .toast, .htmx-indicator { display: none !important; }
-  .lesson-section { break-inside: avoid; }
-  .page-break { break-before: page; }
-  .card { border: 1px solid #777; padding: 18pt; background: white !important; }
-  .heatmap-cell { border: 0.5pt solid #444 !important; }
-  a { color: inherit; text-decoration: none; }
-  @page { margin: 18mm 16mm; }
-}
 ```
+He mea waihanga ki Aotearoa · Made in Aotearoa New Zealand
+```
+
+Quiet, factual, in `meta` text.
 
 ---
 
-## Motion
+## Mobile-first principles (unchanged from Field Survey)
 
-Restrained. No springs.
-
-- Field focus: 150 ms ease border transition.
-- HTMX swap target: 200 ms opacity fade-in on `htmx:afterSettle`.
-- Side panel: 200 ms transform (translateX on desktop, translateY on mobile).
-- Generation loading: a `Generating…` status with a marquee under it
-  cycling through plain-English steps every 1.5 s.
+- Every page designed first at 390 × 844, grows up.
+- Touch targets ≥ 44 × 44 px.
+- Inputs ≥ 16 px font-size so iOS doesn't zoom on focus.
+- Heatmap scrolls horizontally with a sticky first column.
+- Drawer becomes a bottom-sheet on `< md`.
+- The bilingual heading pattern works at every breakpoint — both lines
+  remain on separate rows always.
 
 ---
 
 ## Tailwind config (Play CDN)
 
+Drop-in replacement for the existing config:
+
 ```html
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com?plugins=typography,forms"></script>
 <script>
   tailwind.config = {
     theme: {
       extend: {
         colors: {
-          paper: '#F1EBE0',
-          'paper-deep': '#E6DFD2',
-          graphite: '#1B2024',
-          'graphite-soft': '#3A4046',
-          schist: '#5C6168',
-          rule: '#D7D2C8',
-          dust: '#EAE3D5',
-          oxide: '#B53E2E',
-          'oxide-dim': '#8C2F22',
-          survey: '#1F3B66',
-          success: '#2D4F38',
+          paper: '#F5EFE3',
+          'paper-deep': '#EBE3D2',
+          graphite: '#1F2018',
+          'graphite-soft': '#3E4138',
+          schist: '#67625A',
+          rule: '#D8D0BD',
+          dust: '#E8E0CD',
+          pohutukawa: '#B23A2E',
+          'pohutukawa-dim': '#8C2D24',
+          pounamu: '#225640',
+          'pounamu-dim': '#1A4030',
+          moana: '#1F3B66',
           error: '#A32E1F',
           'cover-0': '#ECE6D9',
           'cover-1': '#C9D2B6',
@@ -257,24 +259,22 @@ Restrained. No springs.
           'cover-3': '#2D4F38',
         },
         fontFamily: {
-          display: ['Newsreader', 'Georgia', 'serif'],
-          sans: ['"Albert Sans"', 'system-ui', 'sans-serif'],
-          mono: ['Inconsolata', 'ui-monospace', 'monospace'],
+          display: ['Spectral', 'Georgia', 'serif'],
+          sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
         },
         fontSize: {
           'display-xl': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em' }],
           'display-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.015em' }],
           'display-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em' }],
+          'te-reo': ['20px', { lineHeight: '26px' }],
           eyebrow: ['11px', { lineHeight: '14px', letterSpacing: '0.14em' }],
           body: ['16px', { lineHeight: '26px' }],
           'body-lg': ['17px', { lineHeight: '28px' }],
           meta: ['13px', { lineHeight: '18px' }],
           code: ['13px', { lineHeight: '18px' }],
         },
-        screens: {
-          // tighter sm than default to favour phones
-          xs: '420px',
-        },
+        screens: { xs: '420px' },
         maxWidth: { reading: '68ch' },
       },
     },
@@ -282,16 +282,10 @@ Restrained. No springs.
 </script>
 ```
 
-Google Fonts:
-
-```html
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Albert+Sans:wght@400;500;600;700&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
-```
-
 ---
 
 ## Production upgrade path
 
-Unchanged from v1: swap Play CDN for `django-tailwind` or the Tailwind
-CLI standalone binary when ready; move the inline config to
-`tailwind.config.js`; replace browser-print with WeasyPrint on Linux deploy.
+Unchanged from Field Survey: swap Play CDN for `django-tailwind` or the
+standalone Tailwind CLI binary; move config into `tailwind.config.js`;
+replace browser print with WeasyPrint on Linux deploy.

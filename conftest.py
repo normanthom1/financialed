@@ -28,8 +28,8 @@ def principal_with_school(db):
 
     User = get_user_model()
     school = School.objects.create(name="Test School", region="Wellington")
-    SchoolClass.objects.create(school=school, name="Room A", year_level=4)
-    SchoolClass.objects.create(school=school, name="Room B", year_level=7)
+    SchoolClass.objects.create(school=school, name="Room A", year_levels=[4])
+    SchoolClass.objects.create(school=school, name="Room B", year_levels=[6, 7])
     p = User.objects.create_user(
         email="principal@test.local",
         password="testpass123",

@@ -40,20 +40,42 @@ class User(AbstractUser):
 
 
 class SchoolClass(models.Model):
-    """A class within a school. Avoid the python keyword 'class'."""
+    """A class within a school. Avoid the python keyword 'class'.
+
+    A class may span multiple year levels (e.g. a composite Y5/6 room), so
+    `year_levels` is a JSON list of ints rather than a single int.
+    """
 
     school = models.ForeignKey(School, on_delete=models.CASCADE, related_name="classes")
     name = models.CharField(max_length=100)
-    year_level = models.IntegerField()
+    year_levels = models.JSONField(default=list, help_text="List of year levels, e.g. [5] or [5, 6].")
 
     class Meta:
-        ordering = ["year_level", "name"]
+        ordering = ["name"]
         unique_together = [("school", "name")]
         verbose_name = "Class"
         verbose_name_plural = "Classes"
 
     def __str__(self) -> str:
-        return f"{self.name} (Year {self.year_level})"
+        return f"{self.name} (Year {self.display_years})"
+
+    @property
+    def primary_year_level(self) -> int | None:
+        """The lowest year in the list — handy for sorting."""
+        return min(self.year_levels) if self.year_levels else None
+
+    @property
+    def display_years(self) -> str:
+        """Human-friendly: '5', '5–6' for consecutive, '4/6' otherwise."""
+        if not self.year_levels:
+            return "—"
+        years = sorted(set(int(y) for y in self.year_levels))
+        if len(years) == 1:
+            return str(years[0])
+        # Consecutive range -> use en-dash
+        if all(years[i] + 1 == years[i + 1] for i in range(len(years) - 1)):
+            return f"{years[0]}–{years[-1]}"
+        return "/".join(str(y) for y in years)
 
 
 class Invite(models.Model):

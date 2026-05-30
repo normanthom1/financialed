@@ -12,9 +12,13 @@ class SchoolAdmin(admin.ModelAdmin):
 
 @admin.register(SchoolClass)
 class SchoolClassAdmin(admin.ModelAdmin):
-    list_display = ("name", "year_level", "school")
-    list_filter = ("year_level", "school")
+    list_display = ("name", "display_years", "school")
+    list_filter = ("school",)
     search_fields = ("name", "school__name")
+
+    @admin.display(description="Years")
+    def display_years(self, obj: SchoolClass) -> str:
+        return f"Y{obj.display_years}"
 
 
 @admin.register(Invite)
